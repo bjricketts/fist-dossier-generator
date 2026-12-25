@@ -77,19 +77,19 @@ test("a role that is taken is not rolled again", async () => {
   game.actors.clear();
 });
 
-test("every hostile category makes valid files", async () => {
-  for (const id of [...CATEGORIES.map((c) => c.id), "premade", "npc"]) {
+test("every archetype makes valid files", async () => {
+  for (const id of [...CATEGORIES.map((c) => c.id), "enemies", "contacts"]) {
     for (let i = 0; i < 60; i++) {
-      const data = await api.generateHostile({ category: id, threat: i % 2 ? "random" : undefined, boss: i % 5 === 0, create: false });
+      const data = await api.generateNpc({ category: id, threat: i % 2 ? "random" : undefined, boss: i % 5 === 0, create: false });
       checkActor(data);
       assert.ok(data.flags["fist-dossier-generator"].count >= 1);
-      if (!["premade", "npc"].includes(id)) assert.ok(data.system.hp.max >= 1);
+      if (!["enemies", "contacts"].includes(id)) assert.ok(data.system.hp.max >= 1);
     }
   }
 });
 
 test("table effects change the numbers", async () => {
-  const draft = gen.newHostile("animals");
+  const draft = gen.newNpc("animals");
   await gen.setSource(draft, "animals");
   const amounts = await sources.listSlot("cat.animals.aux");
   await gen.pickColumn(draft, "aux", amounts[5].key);
@@ -157,13 +157,14 @@ test("tagged tables and API tables are found without setup", async () => {
   assert.ok((await sources.listSlot("cat.monsters.description")).some((e) => e.text === "Chupacabra"));
   api.registerCategory({ id: "cryptids", label: "Cryptid", plural: "Cryptids" });
   api.registerTables({ slot: "cat.cryptids.description", uuid: table.uuid });
-  const data = await api.generateHostile({ category: "cryptids", create: false });
+  const data = await api.generateNpc({ category: "cryptids", create: false });
   checkActor(data);
   assert.equal(data.name, "Chupacabra");
 });
 
 test("filing creates an actor, and filing to an owned character keeps or replaces its items", async () => {
   const actor = await api.generateOperative();
+  assert.ok(!actor.items.some((i) => /feature|anecdote|personnel/i.test(i.name)));
   assert.ok(actor.folder && log.messages.at(-1).content.includes(actor.name.slice(0, 3)));
   const { fileActor } = await import("../module/scripts/file.mjs");
   const before = actor.items.size;
@@ -175,7 +176,7 @@ test("filing creates an actor, and filing to an owned character keeps or replace
   await fileActor(data, { targetId: actor.id });
   assert.equal(actor.items.size, data.items.length);
   assert.equal(actor.name, data.name);
-  const hostile = await api.generateHostile({ category: "monsters" });
+  const npc = await api.generateNpc({ category: "monsters" });
   assert.deepEqual(log.messages.at(-1).whisper, ["gm"]);
-  assert.equal(hostile.prototypeToken.actorLink, false);
+  assert.equal(npc.prototypeToken.actorLink, false);
 });

@@ -151,7 +151,7 @@ export class TableSources extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onAddCategory() {
     const label = await DialogV2.prompt({
-      window: { title: "New file type" },
+      window: { title: "New archetype" },
       content: `<div class="form-group"><label>Name</label><input type="text" name="label" placeholder="Cryptids" autofocus required></div>`,
       ok: { label: "Add", callback: (event, button) => button.form.elements.label.value.trim() },
       rejectClose: false,
@@ -161,6 +161,7 @@ export class TableSources extends HandlebarsApplicationMixin(ApplicationV2) {
     const custom = [...(game.settings.get(MODULE_ID, "customCategories") ?? []), { id, label }];
     await game.settings.set(MODULE_ID, "customCategories", custom);
     this.slot = `cat.${id}.description`;
+    this.sample = null;
     return this.render();
   }
 

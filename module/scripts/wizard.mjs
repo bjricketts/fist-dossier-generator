@@ -11,11 +11,11 @@ const STEPS = {
     { id: "traits", label: "Traits" }, { id: "issue", label: "Standard issue" }, { id: "role", label: "Role" },
     { id: "identity", label: "Identity" }, { id: "review", label: "File" },
   ],
-  hostile: [
-    { id: "source", label: "File type" }, { id: "profile", label: "Profile" }, { id: "threat", label: "Threat" },
+  npc: [
+    { id: "source", label: "Archetype" }, { id: "profile", label: "Profile" }, { id: "threat", label: "Threat" },
     { id: "equipment", label: "Equipment" }, { id: "review", label: "File" },
   ],
-  premade: [{ id: "source", label: "File type" }, { id: "premade", label: "Selection" }, { id: "review", label: "File" }],
+  premade: [{ id: "source", label: "Archetype" }, { id: "premade", label: "Selection" }, { id: "review", label: "File" }],
 };
 
 export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -55,7 +55,7 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   get steps() {
     if (!this.draft) return [];
     if (this.draft.kind === "operative") return STEPS.operative;
-    return gen.isPremade(this.draft) ? STEPS.premade : STEPS.hostile;
+    return gen.isPremade(this.draft) ? STEPS.premade : STEPS.npc;
   }
 
   /* --------------------------------- Context --------------------------------- */
@@ -126,23 +126,17 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     if (holder) context.conflict = holder;
   }
 
-  async _prepareIdentity(context) {
-    const { draft } = this;
-    context.featureOptions = await this.#options("op.feature", draft.feature?.key);
-    context.anecdoteOptions = await this.#options("op.anecdote", draft.anecdote?.key);
-  }
-
   async _prepareSource(context) {
     const { source } = this.draft;
     const card = (id, label, note) => ({ id, label, note, active: id === source });
     const categories = getCategories();
     context.groups = [
-      { label: "Pre-made files", cards: [card("premade", "Enemies", "Statblocks, p. 125-132"), card("npc", "NPCs", "Statblocks, p. 133-140")] },
-      { label: "Generated hostiles", cards: categories.filter((c) => !c.person && !c.custom).map((c) => card(c.id, c.plural)) },
-      { label: "Generated personnel", cards: categories.filter((c) => c.person && !c.custom).map((c) => card(c.id, c.plural)) },
+      { label: "People", cards: categories.filter((c) => c.person && !c.custom).map((c) => card(c.id, c.label)) },
+      { label: "Threats", cards: categories.filter((c) => !c.person && !c.custom).map((c) => card(c.id, c.label)) },
     ];
     const custom = categories.filter((c) => c.custom);
-    if (custom.length) context.groups.push({ label: "Your file types", cards: custom.map((c) => card(c.id, c.label)) });
+    if (custom.length) context.groups.push({ label: "Custom", cards: custom.map((c) => card(c.id, c.label)) });
+    context.groups.push({ label: "Pre-made", cards: [card("enemies", "Enemies", "p. 125-132"), card("contacts", "Contacts", "p. 133-140")] });
   }
 
   async _preparePremade(context) {
@@ -305,12 +299,13 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   async start(kind) {
     this.filed = null;
     this.targetId = "";
-    if (kind === "hostile" && !game.user.isGM) return;
+    if (kind === "npc" && !game.user.isGM) return;
     if (kind === "operative") {
       this.draft = gen.newOperative();
       this.step = "traits";
     } else {
-      this.draft = gen.newHostile("premade");
+      this.draft = gen.newNpc();
+      await gen.setSource(this.draft, this.draft.source);
       this.step = "source";
     }
     await this.render({ force: true });
@@ -342,9 +337,9 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       const { draft } = this;
       if (next.id === "issue" && draft.issueMode === "item" && !draft.issue) await gen.rollIssue(draft);
       if (next.id === "role" && !draft.role) await gen.rollRole(draft);
-      if (next.id === "identity" && !draft.codename) for (const f of ["codename", "realName", "feature", "anecdote"]) await gen.rollField(draft, f);
+      if (next.id === "identity" && !draft.codename) for (const f of ["codename", "realName"]) await gen.rollField(draft, f);
       if (next.id === "premade" && !draft.premade) await gen.pickPremade(draft);
-      if (next.id === "profile" && !Object.keys(draft.columns).length) await gen.rollHostile(draft);
+      if (next.id === "profile" && !Object.keys(draft.columns).length) await gen.rollNpc(draft);
     });
   }
 
@@ -369,7 +364,7 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     const { draft } = this;
     return this.#run(async () => {
       if (draft.kind === "operative") await gen.rollOperative(draft);
-      else await gen.rollHostile(draft);
+      else await gen.rollNpc(draft);
       this.step = "review";
     });
   }
@@ -412,7 +407,7 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         this.draft = gen.newOperative();
         this.step = "traits";
       } else {
-        this.draft = gen.newHostile("premade");
+        this.draft = gen.newNpc();
         await gen.setSource(this.draft, draft.source);
         this.step = "source";
       }

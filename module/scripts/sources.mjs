@@ -42,7 +42,7 @@ export function registerTables(entries) {
   }
 }
 
-/** API: let an add-on supply a new hostile file type. */
+/** API: let an add-on supply a new NPC archetype. */
 export function registerCategory(category) {
   if (!category?.id || !category?.label) throw new Error(`${MODULE_ID} | registerCategory needs an id and a label`);
   if (getCategories().some((c) => c.id === category.id)) throw new Error(`${MODULE_ID} | category "${category.id}" already exists`);

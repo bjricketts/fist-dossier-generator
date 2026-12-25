@@ -1,12 +1,13 @@
 /** Writes a finished file to the world as an actor. */
 import { MODULE_ID } from "./config.mjs";
+import { isNpc } from "./generator.mjs";
 import { escapeHTML } from "./parse.mjs";
 
 /** Where the current user can put this file: a new actor, or one they own. */
 export function getTargets(draft) {
   if (draft.kind !== "operative") return [];
   return game.actors
-    .filter((a) => a.type === "character" && a.isOwner && !a.flags?.[MODULE_ID]?.hostile)
+    .filter((a) => a.type === "character" && a.isOwner && !isNpc(a))
     .map((a) => ({ id: a.id, name: a.name }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -52,7 +53,7 @@ export async function fileActor(data, { targetId = "", draft = {} } = {}) {
     if (replace) await actor.deleteEmbeddedDocuments("Item", old);
   } else {
     if (!game.user.can("ACTOR_CREATE")) throw new Error("You need permission to create actors, or a character to file this to.");
-    const folder = await getFolder(operative ? "FIST Operatives" : "FIST Hostiles");
+    const folder = await getFolder(operative ? "FIST Operatives" : "FIST NPCs");
     actor = await Actor.implementation.create({ ...data, folder });
   }
   if (actor && game.settings.get(MODULE_ID, "chatCard")) await postCard(actor, operative, draft);
@@ -62,7 +63,7 @@ export async function fileActor(data, { targetId = "", draft = {} } = {}) {
 async function postCard(actor, operative) {
   const { hp, armor, role } = actor.system;
   const count = actor.flags?.[MODULE_ID]?.count ?? 1;
-  const content = `<div class="fdg-chat"><header>${operative ? "Operative on file" : "Hostile on file"}</header>
+  const content = `<div class="fdg-chat"><header>${operative ? "Operative on file" : "NPC on file"}</header>
     <h3>${escapeHTML(actor.name)}</h3><p>${escapeHTML(role)}</p>
     <p>${hp.max} HP, ${armor} ARMOR${count > 1 ? `, ${count} appearing` : ""}</p>
     <p>@UUID[${actor.uuid}]{Open file}</p></div>`;

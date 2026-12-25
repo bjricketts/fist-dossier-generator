@@ -4,7 +4,7 @@ export const COMPENDIUM_ID = "fist-ultra-edition-compendium";
 const D = "threat"; // HP comes from the threat rating instead of a category formula.
 
 /**
- * Every hostile file type. Each column is one table slot. `role` tells the
+ * Every NPC archetype. Each column is one table slot. `role` tells the
  * generator what to do with the result:
  *   name     used in the actor's name
  *   subject  the thing itself (wolf, vampire), used in the actor's name
@@ -137,7 +137,7 @@ export const CATEGORIES = [
   },
 ];
 
-/** Columns given to a file type that the referee adds in Table Sources. */
+/** Columns given to an archetype that the referee adds in Table Sources. */
 export const CUSTOM_COLUMNS = [
   { key: "name", label: "Name", role: "name" },
   { key: "description", label: "Description", role: "subject" },
@@ -146,6 +146,7 @@ export const CUSTOM_COLUMNS = [
   { key: "detail", label: "Detail", role: "detail" },
 ];
 
+// Slot IDs are saved in worlds and used by add-ons, so they stay the same when labels change.
 export const BASE_SLOTS = [
   { id: "op.traits", group: "Operatives", label: "Traits", hint: "Items, or text as printed in the rulebook" },
   { id: "op.roles", group: "Operatives", label: "Roles", hint: "Text, as Role: description" },
@@ -153,13 +154,11 @@ export const BASE_SLOTS = [
   { id: "op.codename1", group: "Operatives", label: "Codename, first word" },
   { id: "op.codename2", group: "Operatives", label: "Codename, second word" },
   { id: "op.name", group: "Operatives", label: "Real name" },
-  { id: "op.feature", group: "Operatives", label: "Distinguishing feature" },
-  { id: "op.anecdote", group: "Operatives", label: "Anecdote" },
-  { id: "hostile.premade", group: "Hostiles", label: "Pre-made enemies", hint: "Actors only" },
-  { id: "hostile.npc", group: "Hostiles", label: "Pre-made NPCs", hint: "Actors only" },
-  { id: "hostile.threat", group: "Hostiles", label: "Threat rating" },
-  { id: "hostile.boss", group: "Hostiles", label: "Boss rating" },
-  { id: "hostile.choke", group: "Hostiles", label: "CHOKE scores" },
+  { id: "hostile.premade", group: "NPCs", label: "Pre-made enemies", hint: "Actors only" },
+  { id: "hostile.npc", group: "NPCs", label: "Pre-made contacts", hint: "Actors only" },
+  { id: "hostile.threat", group: "NPCs", label: "Threat rating" },
+  { id: "hostile.boss", group: "NPCs", label: "Boss rating" },
+  { id: "hostile.choke", group: "NPCs", label: "CHOKE scores" },
   { id: "gear.weapon", group: "Gear", label: "Weapons", hint: "Items, or text such as Pistol (1D6 DAMAGE)" },
   { id: "gear.tag", group: "Gear", label: "Weapon tags" },
   { id: "gear.armor", group: "Gear", label: "Armor", hint: "Items, or text such as Helmet (1 ARMOR, accessory)" },

@@ -1,6 +1,6 @@
 # FIST: Ultra Edition - Dossier Generator
 
-This module is a supplement to the unofficial [FIST: Ultra Edition system](https://foundryvtt.com/packages/fist-ultra-edition) for [Foundry Virtual Tabletop](https://foundryvtt.com). It generates operatives, enemies, and NPCs from roll tables in a step-by-step wizard, and supports custom tables.
+This module is a supplement to the unofficial [FIST: Ultra Edition system](https://foundryvtt.com/packages/fist-ultra-edition) for [Foundry Virtual Tabletop](https://foundryvtt.com). It generates operatives and NPCs from roll tables in a step-by-step wizard, and supports custom tables.
 
 ## Installation
 
@@ -22,7 +22,7 @@ Add-ons can supply a table by setting `flags.fist-dossier-generator.slot` on it,
 
 ![Operative](screenshots/operative.png)
 
-![Hostile](screenshots/hostile.png)
+![NPC](screenshots/npc.png)
 
 ## Credits
 

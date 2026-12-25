@@ -1,11 +1,11 @@
 {
   "id": "fist-dossier-generator",
   "title": "FIST: Ultra Edition - Dossier Generator",
-  "description": "Generates operatives, enemies, and NPCs from roll tables. A supplement to the unofficial FIST: Ultra Edition system.",
-  "version": "1.0.0",
+  "description": "Generates operatives and NPCs from roll tables. A supplement to the unofficial FIST: Ultra Edition system.",
+  "version": "1.1.0",
   "url": "https://github.com/bjricketts/fist-dossier-generator",
   "manifest": "https://github.com/bjricketts/fist-dossier-generator/releases/latest/download/module.json",
-  "download": "https://github.com/bjricketts/fist-dossier-generator/releases/download/v1.0.0/fist-dossier-generator.zip",
+  "download": "https://github.com/bjricketts/fist-dossier-generator/releases/download/v1.1.0/fist-dossier-generator.zip",
   "readme": "https://github.com/bjricketts/fist-dossier-generator/blob/main/README.md",
   "changelog": "https://github.com/bjricketts/fist-dossier-generator/blob/main/CHANGELOG.md",
   "bugs": "https://github.com/bjricketts/fist-dossier-generator/issues",
@@ -29,7 +29,7 @@
       "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     },
     {
-      "name": "files", "label": "FIST Pre-made Enemies and NPCs", "path": "packs/files", "type": "Actor", "system": "fist-ultra-edition",
+      "name": "files", "label": "FIST Pre-made NPCs", "path": "packs/files", "type": "Actor", "system": "fist-ultra-edition",
       "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
     }
   ],

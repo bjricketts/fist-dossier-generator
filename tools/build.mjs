@@ -79,7 +79,7 @@ table("op.codename2", "Codenames: Second Word", "Operatives", D66, grid(
   "Antenna Bishop Cinder Cobra Coyote Curfew Decoy Echo Engine Fuse Gospel Hammer Hound Jackal Lullaby Magpie Marrow Mercy Mirror Moth Needle Oracle Orchid Payload Pilgrim Rook Saint Shrike Signal Splinter Thunder Trigger Vector Viper Wraith Zenith".split(" ")), NOT_BOOK);
 
 const threat = (hp, armor, damage) => ({ hp, armor, damage });
-table("hostile.threat", "Threat Rating", "Hostiles", "1d6", list(1, [
+table("hostile.threat", "Threat Rating", "NPCs", "1d6", list(1, [
   ["EASY: civilians, animals, federal agents", threat("3", "0", "3")],
   ["MEDIUM: soldiers, cops, security guards", threat("3", "1", "1d6")],
   ["HARD: combat androids, elite soldiers", threat("6", "1", "1d6+1")],
@@ -87,7 +87,7 @@ table("hostile.threat", "Threat Rating", "Hostiles", "1d6", list(1, [
   ["IMPOSSIBLE: cyborg agents, demigods", threat("12", "2", "2d6")],
   ["NIGHTMARE: mutant hulks, arch-demons", threat("18", "3", "3d6")],
 ]));
-table("hostile.boss", "Boss Rating", "Hostiles", "1d6", list(1, [
+table("hostile.boss", "Boss Rating", "NPCs", "1d6", list(1, [
   ["EASY BOSS: a mutated bear, a haunted car", threat("9", "1", "1d6")],
   ["MEDIUM BOSS: a baby dragon, a gun truck", threat("12", "2", "1d6+1")],
   ["HARD BOSS: a powerful cyborg, an old wizard", threat("24", "3", "1d6+2")],
@@ -96,7 +96,7 @@ table("hostile.boss", "Boss Rating", "Hostiles", "1d6", list(1, [
   ["NIGHTMARE BOSS: an elder god's final form", threat("60", "6", "6d6")],
 ]));
 Object.assign(tabs.choke, { 11: "CHOKE 1: Battle fugue state", 12: "CHOKE 1: Bribe anyone in charge" });
-table("hostile.choke", "CHOKE Scores", "Hostiles", D66, d66(tabs.choke));
+table("hostile.choke", "CHOKE Scores", "NPCs", D66, d66(tabs.choke));
 
 Object.assign(tabs.items, { 11: "1D6 crates", 12: "10 foot chain" });
 table("gear.weapon", "Weapons", "Gear", D66, d66(tabs.weapons, ([name, damage]) => `${name} (${damage} DAMAGE)`));
@@ -186,7 +186,7 @@ function actor(block, n) {
   const between = /^(\d+)(?:-| or )(\d+)$/.exec(appear);
   const count = between ? `1d${between[2]}` : appear.toLowerCase();
   const choke = /CHOKE (\d): (.+)$/.exec(block.head);
-  const flags = { hostile: true, page: block.page, boss: block.boss, count, book: true };
+  const flags = { npc: true, page: block.page, boss: block.boss, count, book: true };
   const items = [];
   const add = (name, type, system, extra = {}) => {
     const iid = id(`item:${block.name}:${items.length}`);
@@ -208,7 +208,7 @@ function actor(block, n) {
     _id, name, type: "character", img,
     system: { pronouns: "", role: `${npc ? "NPC" : block.boss ? "Boss" : "Enemy"}, p. ${block.page}`, armor: wornArmor(items), warDice: 0, hp: { value: max, min: 0, max } },
     prototypeToken: { name, displayName: 20, displayBars: 20, bar1: { attribute: "hp" }, actorLink: false, appendNumber: true, disposition: npc ? 0 : -1, texture: { src: img } },
-    items, effects: [], folder: folder("files", npc ? "Pre-made NPCs" : "Pre-made Enemies", "Actor"), sort: n * 1000, ownership: { default: 0 },
+    items, effects: [], folder: folder("files", npc ? "Pre-made Contacts" : "Pre-made Enemies", "Actor"), sort: n * 1000, ownership: { default: 0 },
     flags: { [MODULE_ID]: flags }, _stats: stamp, _key: `!actors!${_id}`,
   };
   actors.push(doc);
@@ -228,7 +228,7 @@ for (const [slot, names] of Object.entries(order)) {
     if (!file) throw new Error(`Missing pre-made file: ${name}`);
     return file.entry;
   });
-  table(slot, slot.endsWith("npc") ? "Pre-Made NPCs" : "Pre-Made Enemies", "Hostiles", D66, grid(entries.map((e) => e.text)).map((row, i) => [row[0], row[1], entries[i]]));
+  table(slot, slot.endsWith("npc") ? "Pre-Made Contacts" : "Pre-Made Enemies", "NPCs", D66, grid(entries.map((e) => e.text)).map((row, i) => [row[0], row[1], entries[i]]));
 }
 
 /* --------------------------------- Trait data ---------------------------------- */
@@ -263,8 +263,6 @@ if (gearDocs.size) throw new Error(`Unused gear: ${[...gearDocs.keys()]}`);
 uuids["op.traits"] = [`Compendium.${COMPENDIUM_ID}.rollable_tables.RollTable.JtVKXqNyYze2gsRd`];
 uuids["op.roles"] = [`Compendium.${COMPENDIUM_ID}.rollable_tables.RollTable.1k4jJNoQbzowT0ry`];
 uuids["op.name"] = ["soldiers", "spies"].flatMap((c) => uuids[`cat.${c}.name`]);
-uuids["op.feature"] = ["soldiers", "spies"].flatMap((c) => uuids[`cat.${c}.feature`]);
-uuids["op.anecdote"] = uuids["cat.soldiers.detail"];
 
 writeFileSync(path.join(root, "module/scripts/generated.mjs"), `// Written by tools/build.mjs. Do not edit.
 /** The tables that fill each slot when nothing has been changed in Table Sources. */

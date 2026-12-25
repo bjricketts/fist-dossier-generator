@@ -4,11 +4,11 @@
     <h2>{{label}}</h2>
     {{#each slots}}<button type="button" data-action="slot" data-slot="{{id}}" class="{{#if active}}active{{/if}}">{{label}}</button>{{/each}}
     {{/each}}
-    <button type="button" class="fdg-solid" data-action="addCategory"><i class="fa-solid fa-plus"></i> New file type</button>
+    <button type="button" class="fdg-solid" data-action="addCategory"><i class="fa-solid fa-plus"></i> New archetype</button>
   </nav>
   <section class="fdg-page">
     <header class="fdg-title"><h1>{{current.group}}</h1><p>{{current.label}}</p>
-      {{#if custom}}<button type="button" class="fdg-link" data-action="deleteCategory" data-id="{{custom.id}}"><i class="fa-solid fa-trash"></i> Delete file type</button>{{/if}}
+      {{#if custom}}<button type="button" class="fdg-link" data-action="deleteCategory" data-id="{{custom.id}}"><i class="fa-solid fa-trash"></i> Delete archetype</button>{{/if}}
     </header>
     {{#if current.hint}}<p class="fdg-note">{{current.hint}}</p>{{/if}}
 

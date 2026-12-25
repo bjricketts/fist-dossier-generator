@@ -220,13 +220,6 @@ export const DEFAULT_TABLES = {
   "op.name": [
     "Compendium.fist-dossier-generator.tables.RollTable.YdKzCFBlqkcsosiD",
     "Compendium.fist-dossier-generator.tables.RollTable.4cGzFJU5aCSOQxLb"
-  ],
-  "op.feature": [
-    "Compendium.fist-dossier-generator.tables.RollTable.owB00lLnTBV4Djir",
-    "Compendium.fist-dossier-generator.tables.RollTable.7GqJ3GIZEDrCJ9K7"
-  ],
-  "op.anecdote": [
-    "Compendium.fist-dossier-generator.tables.RollTable.aBCGXPb2sh9rsvCI"
   ]
 };
 

@@ -11,9 +11,9 @@
         <b>Operative</b>
       </button>
       {{#if isGM}}
-      <button type="button" data-action="start" data-kind="hostile">
-        <img src="modules/fist-dossier-generator/assets/hostile.svg" alt="">
-        <b>Hostile</b>
+      <button type="button" data-action="start" data-kind="npc">
+        <img src="modules/fist-dossier-generator/assets/contact.svg" alt="">
+        <b>NPC</b>
       </button>
       {{/if}}
     </div>
@@ -22,7 +22,7 @@
 {{else}}
   <header class="fdg-head">
     <button type="button" class="fdg-link" data-action="home"><i class="fa-solid fa-chevron-left"></i> Files</button>
-    <h1>{{#if operative}}Operative profile{{else}}Hostile profile{{/if}}</h1>
+    <h1>{{#if operative}}Operative profile{{else}}NPC profile{{/if}}</h1>
     <button type="button" class="fdg-solid" data-action="rollAll" {{#if filed}}disabled{{/if}} data-tooltip="Roll everything not locked"><i class="fa-solid fa-dice"></i> Auto-generate</button>
   </header>
 
@@ -98,14 +98,6 @@
           <button type="button" data-action="lock" aria-label="Lock" data-field="codename" aria-pressed="{{#if locks.codename}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.codename}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></div>
         <label for="fdg-pronouns">Pronouns</label>
         <div class="fdg-pick"><input id="fdg-pronouns" type="text" value="{{draft.pronouns}}" data-field="pronouns"></div>
-        <label for="fdg-feature">Feature</label>
-        <div class="fdg-pick"><select id="fdg-feature" data-type="entry" data-field="feature" data-slot="op.feature"><option value="">None</option>{{#each featureOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
-          <button type="button" class="fdg-solid" data-action="roll" data-field="feature"><i class="fa-solid fa-dice"></i> Roll</button>
-          <button type="button" data-action="lock" aria-label="Lock" data-field="feature" aria-pressed="{{#if locks.feature}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.feature}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></div>
-        <label for="fdg-anecdote">Anecdote</label>
-        <div class="fdg-pick"><select id="fdg-anecdote" data-type="entry" data-field="anecdote" data-slot="op.anecdote"><option value="">None</option>{{#each anecdoteOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
-          <button type="button" class="fdg-solid" data-action="roll" data-field="anecdote"><i class="fa-solid fa-dice"></i> Roll</button>
-          <button type="button" data-action="lock" aria-label="Lock" data-field="anecdote" aria-pressed="{{#if locks.anecdote}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.anecdote}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></div>
       </div>
     </article>
     <article class="fdg-card">
@@ -144,9 +136,9 @@
 
   {{#if is.profile}}
     <article class="fdg-card">
-      <h2><span>{{category.plural}}</span><button type="button" data-action="lock" aria-label="Lock" data-field="name" aria-pressed="{{#if locks.name}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.name}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></h2>
+      <h2><span>{{category.label}}</span><button type="button" data-action="lock" aria-label="Lock" data-field="name" aria-pressed="{{#if locks.name}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.name}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></h2>
       <div class="fdg-fields">
-        <label for="fdg-name">File name</label>
+        <label for="fdg-name">Sheet name</label>
         <div class="fdg-pick"><input id="fdg-name" type="text" value="{{draft.name}}" placeholder="{{suggestedName}}" data-field="name"></div>
         {{#each columns}}
         <label for="fdg-col-{{key}}">{{label}}</label>
@@ -214,8 +206,8 @@
     <div class="fdg-sheet {{#if filed}}filed{{/if}}">
       <div class="fdg-photo"><img src="{{sheet.img}}" alt=""></div>
       <div class="fdg-id">
-        <div class="fdg-idrow"><label for="fdg-review-name">{{#if sheet.operative}}Codename{{else}}File name{{/if}}</label><input id="fdg-review-name" type="text" value="{{sheet.name}}" data-field="{{nameField}}" {{#if filed}}disabled{{/if}}></div>
-        <div class="fdg-idrow"><span>{{#if sheet.operative}}Role{{else}}Class{{/if}}</span><p>{{sheet.role}}</p></div>
+        <div class="fdg-idrow"><label for="fdg-review-name">{{#if sheet.operative}}Codename{{else}}Name{{/if}}</label><input id="fdg-review-name" type="text" value="{{sheet.name}}" data-field="{{nameField}}" {{#if filed}}disabled{{/if}}></div>
+        <div class="fdg-idrow"><span>{{#if sheet.operative}}Role{{else}}Archetype{{/if}}</span><p>{{sheet.role}}</p></div>
         <div class="fdg-idrow"><span>{{#if sheet.operative}}Pronouns{{else}}Appearing{{/if}}</span>{{#if sheet.operative}}<p>{{sheet.pronouns}}</p>{{else}}<input type="number" min="1" value="{{sheet.count}}" data-type="number" data-field="count" aria-label="Number appearing" {{#if filed}}disabled{{/if}}>{{/if}}</div>
       </div>
       <div class="fdg-stats {{#unless sheet.operative}}short{{/unless}}">

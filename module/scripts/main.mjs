@@ -1,5 +1,5 @@
 import { MODULE_ID } from "./config.mjs";
-import { buildHostile, buildOperative, getCategory, isPremade, newHostile, newOperative, rollHostile, rollOperative, rollThreat, setSource } from "./generator.mjs";
+import { buildNpc, buildOperative, getCategory, isPremade, newNpc, newOperative, rollNpc, rollOperative, rollThreat, setSource } from "./generator.mjs";
 import { fileActor } from "./file.mjs";
 import { clearCache, getSlots, registerCategory, registerTables } from "./sources.mjs";
 import { TableSources } from "./sources-app.mjs";
@@ -9,7 +9,7 @@ let wizard;
 let sources;
 
 const api = {
-  /** Open the wizard. kind is "operative", "hostile", or nothing for the cover page. */
+  /** Open the wizard. kind is "operative", "npc", or nothing for the cover page. */
   async open(kind) {
     if (!game.user.isGM && !game.settings.get(MODULE_ID, "playerAccess")) {
       return void ui.notifications.warn("Your referee has not opened the Dossier Generator to players.");
@@ -32,16 +32,16 @@ const api = {
     return create ? fileActor(data) : data;
   },
 
-  /** Roll a hostile without the wizard, for example { category: "monsters", threat: "random" }. */
-  async generateHostile({ category = "premade", threat, boss = false, create = true } = {}) {
-    const draft = newHostile(category);
+  /** Roll an NPC without the wizard, for example { category: "monsters", threat: "random" }. */
+  async generateNpc({ category = "soldiers", threat, boss = false, create = true } = {}) {
+    const draft = newNpc(category);
     if (!isPremade(draft)) {
       if (!getCategory(category)) throw new Error(`${MODULE_ID} | unknown category "${category}"`);
       await setSource(draft, category);
       draft.boss = boss;
       await rollThreat(draft, { random: threat === "random" });
     }
-    const data = await buildHostile(await rollHostile(draft));
+    const data = await buildNpc(await rollNpc(draft));
     return create ? fileActor(data) : data;
   },
 
@@ -74,7 +74,7 @@ Hooks.once("init", () => {
     name: "Sort files into folders", type: Boolean, default: true, config: true,
   });
   setting("chatCard", {
-    name: "Announce new files in chat", hint: "Hostiles are whispered to the GM.",
+    name: "Announce new files in chat", hint: "NPCs are whispered to the GM.",
     type: Boolean, default: true, config: true,
   });
   game.modules.get(MODULE_ID).api = api;

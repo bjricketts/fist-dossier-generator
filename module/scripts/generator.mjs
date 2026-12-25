@@ -1,4 +1,4 @@
-/** Builds operatives and hostiles. A draft holds the choices; build turns it into actor data. */
+/** Builds operatives and NPCs. A draft holds the choices; build turns it into actor data. */
 import { MODULE_ID } from "./config.mjs";
 import { CORE_TRAITS } from "./generated.mjs";
 import { findEntry, getCategories, listSlot, rollSlot } from "./sources.mjs";
@@ -124,9 +124,15 @@ export function newOperative() {
     kind: "operative",
     traits: Array.from({ length: game.settings.get(MODULE_ID, "traitCount") }, () => null),
     issueMode: "item", issue: null, hpBonus: 0, warDice: 0,
-    role: null, codename: "", pronouns: "", realName: "", showRealName: false, feature: null, anecdote: null,
+    role: null, codename: "", pronouns: "", realName: "", showRealName: false,
     locks: {}, overrides: {},
   };
+}
+
+/** Version 1.0 marked NPCs with a "hostile" flag. */
+export function isNpc(actor) {
+  const flags = actor.flags?.[MODULE_ID];
+  return Boolean(flags?.npc || flags?.hostile);
 }
 
 /** Roles held by operatives that belong to a player or were made by this module. */
@@ -134,7 +140,7 @@ export function rolesInUse(exceptId) {
   const used = new Map();
   for (const actor of game.actors) {
     const flags = actor.flags?.[MODULE_ID] ?? {};
-    if (actor.type !== "character" || actor.id === exceptId || flags.hostile) continue;
+    if (actor.type !== "character" || actor.id === exceptId || isNpc(actor)) continue;
     if (!actor.hasPlayerOwner && !flags.operative) continue;
     const role = actor.system.role?.trim().toLowerCase();
     if (role) used.set(role, actor.name);
@@ -181,8 +187,6 @@ export async function rollField(draft, field) {
     case "role": return rollRole(draft);
     case "codename": return rollCodename(draft);
     case "realName": draft.realName = (await rollSlot("op.name"))?.text ?? draft.realName; return;
-    case "feature": draft.feature = await rollSlot("op.feature"); return;
-    case "anecdote": draft.anecdote = await rollSlot("op.anecdote"); return;
   }
 }
 
@@ -195,7 +199,7 @@ export async function rollOperative(draft) {
     const modes = ["item", "hp", "warDice"];
     await rollIssue(draft, modes[await dice("1d3 - 1")]);
   }
-  for (const field of ["role", "codename", "realName", "feature", "anecdote"]) {
+  for (const field of ["role", "codename", "realName"]) {
     if (!draft.locks[field]) await rollField(draft, field);
   }
   return draft;
@@ -243,8 +247,6 @@ export async function buildOperative(draft) {
     if (note) item.system.description = `${item.system.description ?? ""}<p>${note}</p>`;
   }
   if (draft.role) items.push(skill(`Role: ${draft.role.name}`, draft.role.text));
-  const notes = [draft.feature && `Feature: ${draft.feature.text}`, draft.anecdote && `Anecdote: ${draft.anecdote.text}`].filter(Boolean);
-  if (notes.length) items.push(skill("Personnel notes", notes.join("\n")));
 
   const name = draft.codename.trim() || "UNNAMED OPERATIVE";
   return {
@@ -260,11 +262,11 @@ export async function buildOperative(draft) {
   };
 }
 
-/* ---------------------------------- Hostiles --------------------------------- */
+/* ------------------------------------ NPCs ----------------------------------- */
 
-export function newHostile(source = "animals") {
+export function newNpc(source = "soldiers") {
   return {
-    kind: "hostile", source, columns: {}, premade: null,
+    kind: "npc", source, columns: {}, premade: null,
     boss: false, threat: null, threatRandom: false,
     arms: "natural", weapon: null, tag: null, useTag: false,
     armorMode: "threat", armor: null, choke: null, useChoke: false,
@@ -272,13 +274,13 @@ export function newHostile(source = "animals") {
   };
 }
 
-export const isPremade = (draft) => draft.source === "premade" || draft.source === "npc";
-export const premadeSlot = (draft) => (draft.source === "npc" ? "hostile.npc" : "hostile.premade");
+export const isPremade = (draft) => draft.source === "enemies" || draft.source === "contacts";
+export const premadeSlot = (draft) => (draft.source === "contacts" ? "hostile.npc" : "hostile.premade");
 export const getCategory = (id) => getCategories().find((c) => c.id === id);
 
-/** Switch file type and load that type's usual equipment. */
+/** Switch archetype and load its usual equipment. */
 export async function setSource(draft, source) {
-  Object.assign(draft, newHostile(source));
+  Object.assign(draft, newNpc(source));
   const category = getCategory(source);
   if (!category) return;
   draft.arms = category.arms;
@@ -415,7 +417,7 @@ export async function pickPremade(draft, key) {
   draft.rolls = { count: flags.count ? await dice(flags.count) : 1, hp: data.system.hp?.max ?? 0, armor: data.system.armor ?? 0 };
 }
 
-export async function rollHostile(draft) {
+export async function rollNpc(draft) {
   if (isPremade(draft)) {
     if (!draft.locks.premade) await pickPremade(draft);
     return draft;
@@ -455,7 +457,7 @@ export function suggestName(draft) {
   return parts.feature ? `${main} (${parts.feature})` : main;
 }
 
-export async function buildHostile(draft) {
+export async function buildNpc(draft) {
   const override = (key, value) => draft.overrides[key] ?? value;
   const count = override("count", draft.rolls.count ?? 1);
   if (isPremade(draft)) {
@@ -467,7 +469,7 @@ export async function buildHostile(draft) {
     data.system.hp = { value: maxHp, min: 0, max: maxHp };
     data.system.armor = override("armor", data.system.armor);
     data.prototypeToken = foundry.utils.mergeObject(data.prototypeToken ?? {}, { name });
-    data.flags = { ...data.flags, [MODULE_ID]: { ...data.flags?.[MODULE_ID], hostile: true, count } };
+    data.flags = { ...data.flags, [MODULE_ID]: { ...data.flags?.[MODULE_ID], npc: true, count } };
     data._stats = { compendiumSource: draft.premade.uuid };
     return data;
   }
@@ -538,8 +540,8 @@ export async function buildHostile(draft) {
       name, actorLink: false, appendNumber: count > 1, disposition: category.person && category.id !== "soldiers" ? 0 : -1,
       displayName: 20, displayBars: 20, bar1: { attribute: "hp" }, texture: { src: portrait },
     },
-    flags: { [MODULE_ID]: { hostile: true, category: category.id, boss: draft.boss, count } },
+    flags: { [MODULE_ID]: { npc: true, category: category.id, boss: draft.boss, count } },
   };
 }
 
-export const build = (draft) => (draft.kind === "operative" ? buildOperative(draft) : buildHostile(draft));
+export const build = (draft) => (draft.kind === "operative" ? buildOperative(draft) : buildNpc(draft));
