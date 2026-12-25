@@ -146,6 +146,23 @@ export const CUSTOM_COLUMNS = [
   { key: "detail", label: "Detail", role: "detail" },
 ];
 
+/**
+ * Core traits that come with another trait in a different form, by lowercase name.
+ *   label  heading for the extra field
+ *   note   a rule to show beside it
+ *   count  how many extra traits; "all" means as many as a new operative has
+ *   fixed  the extra trait is always this one
+ *   gear   false when the extra trait comes without its item
+ *   ask    details that the table decides, as [key, label]
+ */
+export const TRAIT_FORMS = {
+  henshin: { label: "Alternate form", note: "1D6 HP", count: 1 },
+  lycanthrope: { label: "Night form", count: 1, fixed: "Hybrid", gear: false },
+  sleeper: { label: "Sleeper persona", count: "all", ask: [["phrase", "Phrase"]] },
+  stand: { label: "Trait of the stand", count: 1, ask: [["bonus", "Bonus"], ["condition", "Condition"]] },
+  volatile: { label: "Current power", note: "Reroll each mission", count: 1 },
+};
+
 // Slot IDs are saved in worlds and used by add-ons, so they stay the same when labels change.
 export const BASE_SLOTS = [
   { id: "op.traits", group: "Operatives", label: "Traits", hint: "Items, or text as printed in the rulebook" },

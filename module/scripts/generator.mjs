@@ -1,5 +1,5 @@
 /** Builds operatives and NPCs. A draft holds the choices; build turns it into actor data. */
-import { MODULE_ID } from "./config.mjs";
+import { COMPENDIUM_ID, MODULE_ID, TRAIT_FORMS } from "./config.mjs";
 import { CORE_TRAITS } from "./generated.mjs";
 import { findEntry, getCategories, listSlot, rollSlot } from "./sources.mjs";
 import {
@@ -9,7 +9,8 @@ import {
 
 const ICONS = { skill: "icons/svg/book.svg", weapon: "icons/svg/sword.svg", armor: "icons/svg/shield.svg", gear: "icons/svg/item-bag.svg" };
 const CORE_BY_NAME = new Map(Object.values(CORE_TRAITS).map((t) => [t.name.toLowerCase(), t]));
-const GEAR_PACK = "Compendium.fist-ultra-edition-compendium.core_traits_gear.Item.";
+const GEAR_PACK = `Compendium.${COMPENDIUM_ID}.core_traits_gear.Item.`;
+const SKILL_PACK = `Compendium.${COMPENDIUM_ID}.core_traits_skills.Item.`;
 const PORTRAIT = (kind) => `modules/${MODULE_ID}/assets/${kind}.svg`;
 
 /* ----------------------------------- Dice ------------------------------------ */
@@ -107,6 +108,46 @@ export async function readTrait(entry) {
   return trait;
 }
 
+/** The trait's extra field, or undefined if it has none. */
+const formRules = (name) => TRAIT_FORMS[name.toLowerCase()];
+const entryName = (entry) => (entry.uuid ? entry.name : splitLabel(entry.text).label);
+
+/** Give a trait its extra field, and fill it. */
+async function addForms(draft, trait) {
+  const rules = formRules(trait.name);
+  if (!rules) return;
+  const count = rules.count === "all" ? draft.traits.length : rules.count;
+  trait.forms = Array(count).fill(null);
+  trait.details = {};
+  if (rules.fixed) {
+    const [id] = Object.entries(CORE_TRAITS).find(([, t]) => t.name === rules.fixed);
+    trait.forms[0] = await readTrait({ key: "fixed", uuid: SKILL_PACK + id });
+    if (rules.gear === false) trait.forms[0].items.length = 1;
+  } else for (let i = 0; i < count; i++) await rollForm(draft, trait, i);
+}
+
+/** Names of every trait in the draft, extra ones included, except the one being replaced. */
+function traitNames(draft, except) {
+  const all = draft.traits.filter(Boolean).flatMap((t) => [t, ...(t.forms ?? [])]);
+  return new Set(all.filter((t) => t && t !== except).map((t) => t.name.toLowerCase()));
+}
+
+/** Roll an extra trait. It never repeats a trait, or needs an extra field of its own. */
+export async function rollForm(draft, trait, index) {
+  const names = traitNames(draft, trait.forms[index]).add(trait.name.toLowerCase());
+  const entry = await rollSlot("op.traits", { accept: (e) => !names.has(entryName(e).toLowerCase()) && !formRules(entryName(e)) });
+  if (entry) trait.forms[index] = await readTrait(entry);
+}
+
+/** Choose the trait in one of the draft's trait fields. */
+export async function setTrait(draft, index, entry) {
+  draft.traits[index] = null;
+  if (!entry) return;
+  const trait = await readTrait(entry);
+  await addForms(draft, trait);
+  draft.traits[index] = trait;
+}
+
 export function modSummary(trait) {
   const { attributes, maxHp, maxHpFormula, armor, warDice, choice, notes } = trait.mods;
   const signed = (n) => (n > 0 ? `+${n}` : `${n}`);
@@ -154,10 +195,10 @@ export function readRole(entry) {
 }
 
 export async function rollTrait(draft, index) {
-  const names = new Set(draft.traits.filter((t, i) => t && i !== index).map((t) => t.name.toLowerCase()));
-  const nameOf = (entry) => (entry.uuid ? entry.name : splitLabel(entry.text).label).toLowerCase();
-  const entry = await rollSlot("op.traits", { accept: (e) => !names.has(nameOf(e)) });
-  if (entry) draft.traits[index] = await readTrait(entry);
+  const replaced = draft.traits[index];
+  const names = traitNames({ traits: draft.traits.filter((t) => t !== replaced) });
+  const entry = await rollSlot("op.traits", { accept: (e) => !names.has(entryName(e).toLowerCase()) });
+  if (entry) await setTrait(draft, index, entry);
 }
 
 export async function rollRole(draft) {
@@ -205,12 +246,32 @@ export async function rollOperative(draft) {
   return draft;
 }
 
+/**
+ * An extra trait applies only in its own form, so its stat change is written on
+ * the sheet instead of being added to the operative's stats.
+ */
+function formItems(trait) {
+  const { label, note, ask = [] } = formRules(trait.name);
+  const items = [];
+  for (const form of trait.forms.filter(Boolean)) {
+    const [main, ...gear] = foundry.utils.deepClone(form.items);
+    main.name = `${trait.name}: ${form.name}`;
+    const line = [label, note, modSummary(form)].filter(Boolean).join(". ");
+    main.system.description = `${main.system.description ?? ""}<p><strong>${escapeHTML(line)}</strong></p>`;
+    for (const item of gear) item.name = `${item.name} [${trait.name.toUpperCase()}]`;
+    items.push(main, ...gear);
+  }
+  const details = ask.filter(([key]) => trait.details[key]?.trim()).map(([key, name]) => `${name}: ${trait.details[key].trim()}`);
+  return { items, details };
+}
+
 export async function buildOperative(draft) {
   const attributes = { forceful: 0, tactical: 0, creative: 0, reflexive: 0 };
   let maxHp = 6;
   let warDice = 0;
   let armorBonus = 0;
   const items = [];
+  const extra = [];
   for (const trait of draft.traits.filter(Boolean)) {
     for (const key of ATTRIBUTES) attributes[key] += trait.mods.attributes[key];
     if (trait.mods.choice) attributes[trait.choice] += trait.mods.choice;
@@ -221,6 +282,11 @@ export async function buildOperative(draft) {
     if (main?.type === "skill") {
       // Conditional bonuses have no field on the sheet, so keep them with the trait.
       if (trait.mods.notes.length) main.system.description = `${main.system.description ?? ""}<p><strong>${escapeHTML(trait.mods.notes.join(", "))}</strong></p>`;
+    }
+    if (trait.forms) {
+      const forms = formItems(trait);
+      extra.push(...forms.items);
+      if (main) main.system.description = (main.system.description ?? "") + paragraph(forms.details.join("\n"));
     }
     if (main) items.push(main);
     items.push(...gear);
@@ -239,6 +305,7 @@ export async function buildOperative(draft) {
     warDice: Math.max(0, warDice),
   };
   for (const [key, value] of Object.entries(draft.overrides)) if (key in values) values[key] = value;
+  items.push(...extra); // Added after ARMOR is counted, because this armor is not worn yet.
 
   for (const item of items) {
     if (item.type !== "weapon") continue;

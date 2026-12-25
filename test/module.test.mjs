@@ -60,6 +60,38 @@ test("rulebook example: ZERO has INTERROGATE and VETERAN", async () => {
   assert.deepEqual(zero.items.filter((i) => i.type !== "skill").map((i) => i.name), ["Combat knife", "Assault rifle", "Balaclava"]);
 });
 
+test("traits with another form carry an extra trait that leaves the stats alone", async () => {
+  const list = await sources.listSlot("op.traits");
+  const find = (name) => list.find((e) => e.name.toLowerCase() === name);
+  const total = { henshin: 1, lycanthrope: 1, sleeper: 2, stand: 1, volatile: 1 };
+  for (const [name, count] of Object.entries(total)) {
+    for (let i = 0; i < 60; i++) {
+      const draft = gen.newOperative();
+      await gen.setTrait(draft, 0, find(name));
+      await gen.rollTrait(draft, 1);
+      const [trait, other] = draft.traits;
+      assert.equal(trait.forms.length, count);
+      const names = [trait, other, ...trait.forms].map((t) => t.name);
+      assert.equal(new Set(names).size, names.length, names.join());
+      if (name === "stand") trait.details.bonus = "Works <twice>";
+      draft.issueMode = "hp";
+      const withForms = await gen.buildOperative(draft);
+      checkActor(withForms);
+      const skills = withForms.items.filter((x) => x.name.startsWith(`${trait.name}: `));
+      assert.equal(skills.length, count);
+      const marked = withForms.items.filter((x) => x.name.endsWith(`[${trait.name.toUpperCase()}]`));
+      assert.equal(marked.length > 0, name !== "lycanthrope");
+      if (name === "lycanthrope") assert.equal(trait.forms[0].name, "Hybrid");
+      if (name === "stand") assert.match(withForms.items[0].system.description, /Bonus: Works &lt;twice&gt;/);
+      delete trait.forms;
+      assert.deepEqual((await gen.buildOperative(draft)).system, withForms.system);
+    }
+  }
+  const draft = gen.newOperative();
+  await gen.setTrait(draft, 0, find("ace"));
+  assert.equal(draft.traits[0].forms, undefined);
+});
+
 test("500 random operatives are valid and never repeat a trait", async () => {
   for (let i = 0; i < 500; i++) {
     const data = await api.generateOperative({ create: false });

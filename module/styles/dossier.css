@@ -104,6 +104,8 @@
 .fdg-pre { white-space: pre-line; }
 .fdg-gear li { padding-left: 16px; position: relative; }
 .fdg-gear li::before { content: "-"; position: absolute; left: 2px; }
+.fdg-extra-trait { display: flex; flex-direction: column; gap: 8px; margin-left: 14px; padding-left: 14px; border-left: 3px double var(--rule); }
+.fdg-extra-trait small { color: var(--quiet); font-weight: 400; }
 .fdg-mods { font-weight: 700; font-family: var(--body); }
 .fdg-note { color: var(--quiet); font-family: var(--body); font-size: 13px; }
 .fdg-warning { padding: 8px 12px; border: 1px dashed var(--ink); background: var(--shade); font: 700 13px/1.4 var(--body); }

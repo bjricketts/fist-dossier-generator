@@ -1,4 +1,18 @@
 <div class="fdg-body">
+{{#*inline "fdgTrait"}}
+  {{#if trait}}
+  <div class="fdg-result">
+    <h3>{{trait.name}}</h3>
+    <p class="fdg-pre">{{trait.description}}</p>
+    <ul class="fdg-gear">
+      {{#each gear}}<li><b>{{name}}</b>{{#if tags}} ({{tags}}){{/if}}{{#if text}} {{text}}{{/if}}</li>{{/each}}
+    </ul>
+    <p class="fdg-mods">{{summary}}</p>
+    {{#if choices}}<label class="fdg-inline">Attribute to raise <select data-type="traitChoice" data-field="{{index}}" data-form="{{form}}">{{#each choices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+    {{#unless trait.complete}}<p class="fdg-warning">No item or stat change listed. Add them by hand.</p>{{/unless}}
+  </div>
+  {{/if}}
+{{/inline}}
 {{#unless draft}}
   <div class="fdg-cover">
     <div class="fdg-cover-title">
@@ -44,16 +58,25 @@
         <select data-type="trait" data-field="{{index}}" aria-label="Trait {{number}}"><option value="">Choose a trait</option>{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
         <button type="button" class="fdg-solid" data-action="roll" data-index="{{index}}"><i class="fa-solid fa-dice"></i> Roll</button>
       </div>
-      {{#if trait}}
-      <div class="fdg-result">
-        <h3>{{trait.name}}</h3>
-        <p class="fdg-pre">{{trait.description}}</p>
-        <ul class="fdg-gear">
-          {{#each gear}}<li><b>{{name}}</b>{{#if tags}} ({{tags}}){{/if}}{{#if text}} {{text}}{{/if}}</li>{{/each}}
-        </ul>
-        <p class="fdg-mods">{{summary}}</p>
-        {{#if choices}}<label class="fdg-inline">Attribute to raise <select data-type="traitChoice" data-field="{{index}}">{{#each choices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
-        {{#unless trait.complete}}<p class="fdg-warning">No item or stat change listed. Add them by hand.</p>{{/unless}}
+      {{> fdgTrait}}
+      {{#if extra}}
+      <div class="fdg-extra-trait">
+        <h3>{{extra.label}}{{#if extra.note}} <small>{{extra.note}}</small>{{/if}}</h3>
+        {{#each extra.forms}}
+        {{#unless ../extra.fixed}}
+        <div class="fdg-pick">
+          <select data-type="form" data-field="{{index}}" data-form="{{form}}" aria-label="{{../extra.label}} trait"><option value="">Choose a trait</option>{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          <button type="button" class="fdg-solid" data-action="roll" data-index="{{index}}" data-form="{{form}}"><i class="fa-solid fa-dice"></i> Roll</button>
+        </div>
+        {{/unless}}
+        {{> fdgTrait}}
+        {{/each}}
+        {{#if extra.details}}
+        <div class="fdg-fields">
+          {{#each extra.details}}<label for="fdg-detail-{{index}}-{{key}}">{{label}}</label>
+          <input id="fdg-detail-{{index}}-{{key}}" type="text" value="{{value}}" data-type="detail" data-field="{{index}}" data-detail="{{key}}">{{/each}}
+        </div>
+        {{/if}}
       </div>
       {{/if}}
     </article>

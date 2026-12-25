@@ -1,4 +1,4 @@
-import { MODULE_ID } from "./config.mjs";
+import { MODULE_ID, TRAIT_FORMS } from "./config.mjs";
 import * as gen from "./generator.mjs";
 import { ATTRIBUTES, plain } from "./parse.mjs";
 import { findEntry, getCategories, listSlot } from "./sources.mjs";
@@ -94,13 +94,24 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareTraits(context) {
     const entries = await this.#options("op.traits");
     context.noTraits = !entries.length;
-    context.traits = this.draft.traits.map((trait, index) => ({
-      index, number: index + 1, field: `trait${index}`, trait, locked: this.draft.locks[`trait${index}`],
+    const describe = (trait, index, form) => ({
+      index, form, trait,
       options: entries.map((e) => ({ ...e, selected: e.key === trait?.key })),
       summary: trait && gen.modSummary(trait),
       gear: trait?.items.slice(1).map(describeItem),
       choices: trait?.mods.choice ? ATTRIBUTES.map((a) => ({ value: a, label: a.toUpperCase(), selected: a === trait.choice })) : null,
-    }));
+    });
+    context.traits = this.draft.traits.map((trait, index) => {
+      const rules = trait?.forms && TRAIT_FORMS[trait.name.toLowerCase()];
+      return {
+        ...describe(trait, index), number: index + 1, field: `trait${index}`, locked: this.draft.locks[`trait${index}`],
+        extra: rules && {
+          label: rules.label, note: rules.note, fixed: rules.fixed,
+          forms: trait.forms.map((form, i) => describe(form, index, i)),
+          details: rules.ask?.map(([key, label]) => ({ key, label, index, value: trait.details[key] ?? "" })),
+        },
+      };
+    });
   }
 
   async _prepareIssue(context) {
@@ -249,6 +260,10 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       draft[field] = value;
       return;
     }
+    if (type === "detail") {
+      draft.traits[Number(field)].details[input.dataset.detail] = value;
+      return;
+    }
     if (type === "number") {
       const number = Math.trunc(Number(value));
       if (value === "" || !Number.isFinite(number)) {
@@ -262,12 +277,22 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.#run(async () => {
       switch (type) {
         case "trait": {
-          const entry = await findEntry("op.traits", value);
-          draft.traits[Number(field)] = entry ? await gen.readTrait(entry) : null;
+          await gen.setTrait(draft, Number(field), await findEntry("op.traits", value));
           draft.overrides = {};
           return;
         }
-        case "traitChoice": draft.traits[Number(field)].choice = value; draft.overrides = {}; return;
+        case "form": {
+          const entry = await findEntry("op.traits", value);
+          draft.traits[Number(field)].forms[Number(input.dataset.form)] = entry ? await gen.readTrait(entry) : null;
+          return;
+        }
+        case "traitChoice": {
+          const trait = draft.traits[Number(field)];
+          const { form } = input.dataset;
+          (form ? trait.forms[Number(form)] : trait).choice = value;
+          draft.overrides = {};
+          return;
+        }
         case "entry": {
           const slot = input.dataset.slot;
           const entry = value ? await findEntry(slot, value) : null;
@@ -344,9 +369,10 @@ export class DossierWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static #onRoll(event, target) {
-    const { field, index, column } = target.dataset;
+    const { field, index, column, form } = target.dataset;
     const { draft } = this;
     return this.#run(async () => {
+      if (form) return gen.rollForm(draft, draft.traits[Number(index)], Number(form));
       if (index !== undefined) {
         draft.overrides = {};
         return gen.rollTrait(draft, Number(index));
