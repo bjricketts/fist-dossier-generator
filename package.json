@@ -1,0 +1,19 @@
+{
+  "name": "fist-dossier-generator",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test test/module.test.mjs",
+    "test:ui": "node test/ui.mjs",
+    "package": "bash tools/package.sh"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "@foundryvtt/foundryvtt-cli": "^3.0.5",
+    "classic-level": "^3.0.0",
+    "handlebars": "^4.7.10",
+    "puppeteer-core": "^26.3.0"
+  }
+}

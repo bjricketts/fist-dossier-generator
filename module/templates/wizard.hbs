@@ -1,0 +1,257 @@
+<div class="fdg-body">
+{{#unless draft}}
+  <div class="fdg-cover">
+    <div class="fdg-cover-title">
+      <small>Freelance Infantry Strike Team</small>
+      <h1>Dossier Generator</h1>
+    </div>
+    <div class="fdg-cover-choices">
+      <button type="button" data-action="start" data-kind="operative">
+        <img src="modules/fist-dossier-generator/assets/operative.svg" alt="">
+        <b>Operative</b>
+      </button>
+      {{#if isGM}}
+      <button type="button" data-action="start" data-kind="hostile">
+        <img src="modules/fist-dossier-generator/assets/hostile.svg" alt="">
+        <b>Hostile</b>
+      </button>
+      {{/if}}
+    </div>
+    {{#if isGM}}<button type="button" class="fdg-link" data-action="sources"><i class="fa-solid fa-table-list"></i> Table sources</button>{{/if}}
+  </div>
+{{else}}
+  <header class="fdg-head">
+    <button type="button" class="fdg-link" data-action="home"><i class="fa-solid fa-chevron-left"></i> Files</button>
+    <h1>{{#if operative}}Operative profile{{else}}Hostile profile{{/if}}</h1>
+    <button type="button" class="fdg-solid" data-action="rollAll" {{#if filed}}disabled{{/if}} data-tooltip="Roll everything not locked"><i class="fa-solid fa-dice"></i> Auto-generate</button>
+  </header>
+
+  <nav class="fdg-steps">
+    {{#each steps}}
+    <button type="button" data-action="step" data-step="{{id}}" class="{{#if active}}active{{/if}} {{#if done}}done{{/if}}" {{#if active}}aria-current="step"{{/if}}><b>{{number}}</b>{{label}}</button>
+    {{/each}}
+  </nav>
+
+  <section class="fdg-page">
+  {{#if is.traits}}
+    {{#if noTraits}}<p class="fdg-warning">No trait table found. Enable the FIST compendium module or add a table.</p>{{/if}}
+    {{#each traits}}
+    <article class="fdg-card">
+      <h2><span>Trait {{number}}</span>
+        <button type="button" data-action="lock" aria-label="Lock" data-field="{{field}}" aria-pressed="{{#if locked}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locked}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button>
+      </h2>
+      <div class="fdg-pick">
+        <select data-type="trait" data-field="{{index}}" aria-label="Trait {{number}}"><option value="">Choose a trait</option>{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <button type="button" class="fdg-solid" data-action="roll" data-index="{{index}}"><i class="fa-solid fa-dice"></i> Roll</button>
+      </div>
+      {{#if trait}}
+      <div class="fdg-result">
+        <h3>{{trait.name}}</h3>
+        <p class="fdg-pre">{{trait.description}}</p>
+        <ul class="fdg-gear">
+          {{#each gear}}<li><b>{{name}}</b>{{#if tags}} ({{tags}}){{/if}}{{#if text}} {{text}}{{/if}}</li>{{/each}}
+        </ul>
+        <p class="fdg-mods">{{summary}}</p>
+        {{#if choices}}<label class="fdg-inline">Attribute to raise <select data-type="traitChoice" data-field="{{index}}">{{#each choices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+        {{#unless trait.complete}}<p class="fdg-warning">No item or stat change listed. Add them by hand.</p>{{/unless}}
+      </div>
+      {{/if}}
+    </article>
+    {{/each}}
+  {{/if}}
+
+  {{#if is.issue}}
+    <article class="fdg-card">
+      <h2><span>Standard issue</span>
+        <button type="button" data-action="lock" aria-label="Lock" data-field="issue" aria-pressed="{{#if locks.issue}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.issue}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button>
+      </h2>
+      <div class="fdg-radios">{{#each modes}}<label><input type="radio" name="issueMode" value="{{value}}" data-type="mode" data-field="issueMode" {{#if active}}checked{{/if}}><span>{{label}}</span></label>{{/each}}</div>
+      <div class="fdg-pick">
+        {{#if options}}<select data-type="entry" data-field="issue" data-slot="op.issue" aria-label="Standard issue item"><option value="">Choose an item</option>{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}
+        <button type="button" class="fdg-solid" data-action="roll" data-field="issue"><i class="fa-solid fa-dice"></i> Roll</button>
+      </div>
+      {{#if result}}<div class="fdg-result"><h3>{{result}}</h3></div>{{/if}}
+    </article>
+  {{/if}}
+
+  {{#if is.role}}
+    <article class="fdg-card">
+      <h2><span>Role</span>
+        <button type="button" data-action="lock" aria-label="Lock" data-field="role" aria-pressed="{{#if locks.role}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.role}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button>
+      </h2>
+      <div class="fdg-pick">
+        <select data-type="entry" data-field="role" data-slot="op.roles" aria-label="Role"><option value="">Choose a role</option>{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <button type="button" class="fdg-solid" data-action="roll" data-field="role"><i class="fa-solid fa-dice"></i> Roll</button>
+      </div>
+      {{#if draft.role}}<div class="fdg-result"><h3>{{draft.role.name}}</h3><p>{{draft.role.text}}</p></div>{{/if}}
+      {{#if conflict}}<p class="fdg-warning">{{conflict}} already has this role.</p>{{/if}}
+    </article>
+  {{/if}}
+
+  {{#if is.identity}}
+    <article class="fdg-card">
+      <h2><span>Identity</span></h2>
+      <div class="fdg-fields">
+        <label for="fdg-codename">Codename</label>
+        <div class="fdg-pick"><input id="fdg-codename" type="text" value="{{draft.codename}}" data-field="codename">
+          <button type="button" class="fdg-solid" data-action="roll" data-field="codename"><i class="fa-solid fa-dice"></i> Roll</button>
+          <button type="button" data-action="lock" aria-label="Lock" data-field="codename" aria-pressed="{{#if locks.codename}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.codename}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></div>
+        <label for="fdg-pronouns">Pronouns</label>
+        <div class="fdg-pick"><input id="fdg-pronouns" type="text" value="{{draft.pronouns}}" data-field="pronouns"></div>
+        <label for="fdg-feature">Feature</label>
+        <div class="fdg-pick"><select id="fdg-feature" data-type="entry" data-field="feature" data-slot="op.feature"><option value="">None</option>{{#each featureOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          <button type="button" class="fdg-solid" data-action="roll" data-field="feature"><i class="fa-solid fa-dice"></i> Roll</button>
+          <button type="button" data-action="lock" aria-label="Lock" data-field="feature" aria-pressed="{{#if locks.feature}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.feature}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></div>
+        <label for="fdg-anecdote">Anecdote</label>
+        <div class="fdg-pick"><select id="fdg-anecdote" data-type="entry" data-field="anecdote" data-slot="op.anecdote"><option value="">None</option>{{#each anecdoteOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          <button type="button" class="fdg-solid" data-action="roll" data-field="anecdote"><i class="fa-solid fa-dice"></i> Roll</button>
+          <button type="button" data-action="lock" aria-label="Lock" data-field="anecdote" aria-pressed="{{#if locks.anecdote}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.anecdote}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></div>
+      </div>
+    </article>
+    <article class="fdg-card">
+      <h2><span>Real name</span></h2>
+      <div class="fdg-pick">
+        <button type="button" class="fdg-redacted {{#if draft.showRealName}}shown{{/if}}" data-action="reveal">{{#if draft.showRealName}}{{draft.realName}}{{else}}Click to reveal{{/if}}</button>
+        <button type="button" class="fdg-solid" data-action="roll" data-field="realName"><i class="fa-solid fa-dice"></i> Roll</button>
+      </div>
+      <p class="fdg-note">Not saved to the sheet.</p>
+    </article>
+  {{/if}}
+
+  {{#if is.source}}
+    {{#each groups}}
+    <h2 class="fdg-bar">{{label}}</h2>
+    <div class="fdg-sources">{{#each cards}}<button type="button" data-action="source" data-source="{{id}}" class="{{#if active}}active{{/if}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"><b>{{label}}</b>{{#if note}}<small>{{note}}</small>{{/if}}</button>{{/each}}</div>
+    {{/each}}
+  {{/if}}
+
+  {{#if is.premade}}
+    <article class="fdg-card">
+      <h2><span>Pre-made file</span></h2>
+      <div class="fdg-pick">
+        <select data-type="premade" data-field="premade" aria-label="Pre-made file">{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <button type="button" class="fdg-solid" data-action="roll" data-field="premade"><i class="fa-solid fa-dice"></i> Roll</button>
+      </div>
+      {{#if sheet}}
+      <div class="fdg-result"><h3>{{sheet.name}}</h3>
+        <p class="fdg-mods">{{sheet.hp}} HP, {{sheet.armor}} ARMOR{{#if (gt sheet.count 1)}}, {{sheet.count}} appear{{/if}}</p>
+        <ul class="fdg-gear">{{#each sheet.gear}}<li><b>{{name}}</b>{{#if tags}} ({{tags}}){{/if}}{{#if text}} {{text}}{{/if}}</li>{{/each}}</ul>
+        {{#each sheet.skills}}<p class="fdg-pre"><b>{{name}}:</b> {{text}}</p>{{/each}}
+      </div>
+      {{else}}<p class="fdg-warning">Not an actor.</p>{{/if}}
+    </article>
+  {{/if}}
+
+  {{#if is.profile}}
+    <article class="fdg-card">
+      <h2><span>{{category.plural}}</span><button type="button" data-action="lock" aria-label="Lock" data-field="name" aria-pressed="{{#if locks.name}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.name}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></h2>
+      <div class="fdg-fields">
+        <label for="fdg-name">File name</label>
+        <div class="fdg-pick"><input id="fdg-name" type="text" value="{{draft.name}}" placeholder="{{suggestedName}}" data-field="name"></div>
+        {{#each columns}}
+        <label for="fdg-col-{{key}}">{{label}}</label>
+        <div>
+          <div class="fdg-pick"><select id="fdg-col-{{key}}" data-type="column" data-field="{{key}}"><option value="">{{#if empty}}No table{{else}}None{{/if}}</option>{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+            <button type="button" class="fdg-solid" data-action="roll" data-column="{{key}}" {{#if empty}}disabled{{/if}}><i class="fa-solid fa-dice"></i> Roll</button>
+            <button type="button" data-action="lock" aria-label="Lock" data-field="{{key}}" aria-pressed="{{#if locked}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locked}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></div>
+          {{#if extra}}<ul class="fdg-extra">{{#each extra}}<li>+ {{this}}</li>{{/each}}</ul>{{/if}}
+        </div>
+        {{/each}}
+      </div>
+    </article>
+  {{/if}}
+
+  {{#if is.threat}}
+    <article class="fdg-card">
+      <h2><span>Threat rating</span><button type="button" data-action="lock" aria-label="Lock" data-field="threat" aria-pressed="{{#if locks.threat}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.threat}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></h2>
+      <div class="fdg-pick">
+        <select data-type="entry" data-field="threat" data-slot="{{#if draft.boss}}hostile.boss{{else}}hostile.threat{{/if}}" aria-label="Threat rating">{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <button type="button" class="fdg-solid" data-action="roll" data-field="threat"><i class="fa-solid fa-dice"></i> Roll</button>
+      </div>
+      <label class="fdg-check"><input type="checkbox" data-type="boss" data-field="boss" {{#if draft.boss}}checked{{/if}}> Boss</label>
+      <label class="fdg-check"><input type="checkbox" data-type="toggle" data-field="threatRandom" {{#if draft.threatRandom}}checked{{/if}}> Randomize on auto-generate</label>
+    </article>
+    <article class="fdg-card">
+      <h2><span>Numbers</span></h2>
+      <div class="fdg-numbers">{{#each numbers}}<div><span>{{label}}</span><b>{{value}}</b></div>{{/each}}</div>
+      <button type="button" class="fdg-solid" data-action="roll" data-field="numbers"><i class="fa-solid fa-dice"></i> Reroll</button>
+    </article>
+  {{/if}}
+
+  {{#if is.equipment}}
+    <article class="fdg-card">
+      <h2><span>Weapon</span><button type="button" data-action="lock" aria-label="Lock" data-field="weapon" aria-pressed="{{#if locks.weapon}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.weapon}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></h2>
+      <div class="fdg-radios">{{#each arms}}<label><input type="radio" name="arms" value="{{value}}" data-type="mode" data-field="arms" {{#if active}}checked{{/if}}><span>{{label}}</span></label>{{/each}}</div>
+      {{#if armed}}
+      <div class="fdg-pick"><select data-type="entry" data-field="weapon" data-slot="gear.weapon" aria-label="Weapon"><option value="">None</option>{{#each weaponOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <button type="button" class="fdg-solid" data-action="roll" data-field="weapon"><i class="fa-solid fa-dice"></i> Roll</button></div>
+      <label class="fdg-check"><input type="checkbox" data-type="toggle" data-field="useTag" {{#if draft.useTag}}checked{{/if}}> Add a weapon tag</label>
+      {{#if draft.useTag}}<div class="fdg-pick"><select data-type="entry" data-field="tag" data-slot="gear.tag" aria-label="Weapon tag"><option value="">None</option>{{#each tagOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <button type="button" class="fdg-solid" data-action="roll" data-field="tag"><i class="fa-solid fa-dice"></i> Roll</button></div>{{/if}}
+      {{/if}}
+    </article>
+    <article class="fdg-card">
+      <h2><span>Armor</span><button type="button" data-action="lock" aria-label="Lock" data-field="armor" aria-pressed="{{#if locks.armor}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.armor}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></h2>
+      <div class="fdg-radios">{{#each armorModes}}<label><input type="radio" name="armorMode" value="{{value}}" data-type="mode" data-field="armorMode" {{#if active}}checked{{/if}}><span>{{label}}</span></label>{{/each}}</div>
+      {{#if armorTable}}<div class="fdg-pick"><select data-type="entry" data-field="armor" data-slot="gear.armor" aria-label="Armor"><option value="">None</option>{{#each armorOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <button type="button" class="fdg-solid" data-action="roll" data-field="armor"><i class="fa-solid fa-dice"></i> Roll</button></div>{{/if}}
+    </article>
+    <article class="fdg-card">
+      <h2><span>CHOKE score</span><button type="button" data-action="lock" aria-label="Lock" data-field="choke" aria-pressed="{{#if locks.choke}}true{{else}}false{{/if}}" data-tooltip="Lock"><i class="fa-solid {{#if locks.choke}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button></h2>
+      <label class="fdg-check"><input type="checkbox" data-type="toggle" data-field="useChoke" {{#if draft.useChoke}}checked{{/if}}> Can choke</label>
+      {{#if draft.useChoke}}<div class="fdg-pick"><select data-type="entry" data-field="choke" data-slot="hostile.choke" aria-label="CHOKE score"><option value="">None</option>{{#each chokeOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <button type="button" class="fdg-solid" data-action="roll" data-field="choke"><i class="fa-solid fa-dice"></i> Roll</button></div>{{/if}}
+    </article>
+    {{#each extras}}
+    <article class="fdg-card"><h2><span>{{label}}</span></h2>
+      <div class="fdg-pick"><p class="fdg-type">{{#if text}}{{text}}{{else}}None{{/if}}</p><button type="button" class="fdg-solid" data-action="roll" data-field="{{field}}"><i class="fa-solid fa-dice"></i> Roll</button></div>
+    </article>
+    {{/each}}
+  {{/if}}
+
+  {{#if is.review}}
+    {{#if sheet}}
+    <div class="fdg-sheet {{#if filed}}filed{{/if}}">
+      <div class="fdg-photo"><img src="{{sheet.img}}" alt=""></div>
+      <div class="fdg-id">
+        <div class="fdg-idrow"><label for="fdg-review-name">{{#if sheet.operative}}Codename{{else}}File name{{/if}}</label><input id="fdg-review-name" type="text" value="{{sheet.name}}" data-field="{{nameField}}" {{#if filed}}disabled{{/if}}></div>
+        <div class="fdg-idrow"><span>{{#if sheet.operative}}Role{{else}}Class{{/if}}</span><p>{{sheet.role}}</p></div>
+        <div class="fdg-idrow"><span>{{#if sheet.operative}}Pronouns{{else}}Appearing{{/if}}</span>{{#if sheet.operative}}<p>{{sheet.pronouns}}</p>{{else}}<input type="number" min="1" value="{{sheet.count}}" data-type="number" data-field="count" aria-label="Number appearing" {{#if filed}}disabled{{/if}}>{{/if}}</div>
+      </div>
+      <div class="fdg-stats {{#unless sheet.operative}}short{{/unless}}">
+        {{#each sheet.attributes}}<label><span>{{label}}</span><input type="number" value="{{value}}" data-type="number" data-field="{{key}}" {{#if ../filed}}disabled{{/if}}></label>{{/each}}
+        <label><span>Armor</span><input type="number" min="0" value="{{sheet.armor}}" data-type="number" data-field="armor" {{#if filed}}disabled{{/if}}></label>
+        <label><span>Max HP</span><input type="number" min="0" value="{{sheet.hp}}" data-type="number" data-field="maxHp" {{#if filed}}disabled{{/if}}></label>
+        {{#if sheet.operative}}<label><span>War dice</span><input type="number" min="0" value="{{sheet.warDice}}" data-type="number" data-field="warDice" {{#if filed}}disabled{{/if}}></label>{{/if}}
+      </div>
+      <div class="fdg-lists">
+        <h2 class="fdg-bar">Inventory</h2>
+        <ul class="fdg-gear">{{#each sheet.gear}}<li><b>{{name}}</b>{{#if tags}} ({{tags}}){{/if}}{{#if text}} {{text}}{{/if}}</li>{{else}}<li>Nothing carried</li>{{/each}}</ul>
+        <h2 class="fdg-bar">{{#if sheet.operative}}Traits and notes{{else}}Skills and notes{{/if}}</h2>
+        {{#each sheet.skills}}<p class="fdg-pre"><b>{{name}}:</b> {{text}}</p>{{/each}}
+      </div>
+      {{#if filed}}<div class="fdg-stamp" aria-hidden="true">Filed<small>{{date}}</small></div>{{/if}}
+    </div>
+    {{else}}<p class="fdg-warning">Nothing to file yet.</p>{{/if}}
+  {{/if}}
+  </section>
+
+  <footer class="fdg-foot">
+    <span class="fdg-folio">{{stepNumber}} / {{stepCount}}</span>
+    {{#if filed}}
+      <span class="fdg-grow"></span>
+      <button type="button" data-action="open"><i class="fa-solid fa-folder-open"></i> Open sheet</button>
+      <button type="button" class="fdg-invert" data-action="again"><i class="fa-solid fa-plus"></i> Start another</button>
+    {{else}}
+      <span class="fdg-grow">
+      {{#if is.review}}{{#if targets}}<label class="fdg-inline">File to <select data-type="target" data-field="target"><option value="">{{#if canCreate}}New actor{{else}}Choose a character{{/if}}</option>{{#each targets}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{else}}{{#unless canCreate}}You need a character you own.{{/unless}}{{/if}}{{/if}}
+      </span>
+      {{#unless first}}<button type="button" data-action="back"><i class="fa-solid fa-chevron-left"></i> Back</button>{{/unless}}
+      {{#if last}}
+        <button type="button" data-action="rollAll"><i class="fa-solid fa-dice"></i> Reroll</button>
+        <button type="button" class="fdg-invert" data-action="file" {{#unless canFile}}disabled{{/unless}}><i class="fa-solid fa-stamp"></i> File it</button>
+      {{else}}<button type="button" class="fdg-invert" data-action="next">Next <i class="fa-solid fa-chevron-right"></i></button>{{/if}}
+    {{/if}}
+  </footer>
+{{/unless}}
+</div>

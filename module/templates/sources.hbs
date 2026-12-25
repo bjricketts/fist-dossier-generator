@@ -1,0 +1,54 @@
+<div class="fdg-body fdg-split">
+  <nav class="fdg-index">
+    {{#each groups}}
+    <h2>{{label}}</h2>
+    {{#each slots}}<button type="button" data-action="slot" data-slot="{{id}}" class="{{#if active}}active{{/if}}">{{label}}</button>{{/each}}
+    {{/each}}
+    <button type="button" class="fdg-solid" data-action="addCategory"><i class="fa-solid fa-plus"></i> New file type</button>
+  </nav>
+  <section class="fdg-page">
+    <header class="fdg-title"><h1>{{current.group}}</h1><p>{{current.label}}</p>
+      {{#if custom}}<button type="button" class="fdg-link" data-action="deleteCategory" data-id="{{custom.id}}"><i class="fa-solid fa-trash"></i> Delete file type</button>{{/if}}
+    </header>
+    {{#if current.hint}}<p class="fdg-note">{{current.hint}}</p>{{/if}}
+
+    <article class="fdg-card">
+      <h2><span>Tables in use</span></h2>
+      {{#each sources}}
+      <div class="fdg-source {{#if missing}}missing{{/if}}">
+        <input type="checkbox" data-type="enabled" data-uuid="{{uuid}}" {{#if enabled}}checked{{/if}} aria-label="Use {{name}}">
+        <div><b>{{name}}</b><small>{{#if missing}}{{where}}{{else}}{{where}}, {{size}} rows{{/if}}</small></div>
+        <span class="fdg-origin">{{originLabel}}</span>
+        {{#if ../several}}<label class="fdg-weight" data-tooltip="Chance of using this table">Weight <input type="number" min="1" max="99" value="{{weight}}" data-type="weight" data-uuid="{{uuid}}"></label>{{/if}}
+        <button type="button" data-action="open" data-uuid="{{uuid}}" data-tooltip="Open table" aria-label="Open {{name}}" {{#if missing}}disabled{{/if}}><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+        {{#if removable}}<button type="button" data-action="remove" data-uuid="{{uuid}}" data-tooltip="Remove" aria-label="Remove {{name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+      </div>
+      {{else}}<p class="fdg-type">No tables yet.</p>{{/each}}
+      <div class="fdg-pick">
+        <select data-type="add" aria-label="Add a table"><option value="">Add or drop a table</option>
+          {{#each available}}<optgroup label="{{label}}">{{#each tables}}<option value="{{uuid}}">{{name}}</option>{{/each}}</optgroup>{{/each}}
+        </select>
+        <button type="button" class="fdg-solid" data-action="test"><i class="fa-solid fa-dice"></i> Test roll</button>
+      </div>
+      {{#if sample}}<div class="fdg-result"><p class="fdg-pre">{{sample.text}}</p>{{#if sample.table}}<p class="fdg-note">{{sample.table}}</p>{{/if}}</div>{{/if}}
+    </article>
+
+    <article class="fdg-card">
+      <h2><span>Paste a table</span></h2>
+      <div class="fdg-fields">
+        <label for="fdg-paste-name">Table name</label>
+        <input id="fdg-paste-name" type="text" value="{{paste.name}}" data-type="pasteName">
+        <label for="fdg-paste-text">Rows</label>
+        <textarea id="fdg-paste-text" rows="6" data-type="pasteText" placeholder="11. First result&#10;12. Second result">{{paste.text}}</textarea>
+      </div>
+      {{#if preview}}
+      <div class="fdg-result">
+        <h3>{{preview.count}} rows, {{preview.formula}}</h3>
+        {{#each preview.first}}<p class="fdg-pre">{{text}}</p>{{/each}}
+        {{#each preview.problems}}<p class="fdg-warning">{{this}}</p>{{/each}}
+      </div>
+      <button type="button" class="fdg-solid" data-action="importTable"><i class="fa-solid fa-file-import"></i> Create table</button>
+      {{/if}}
+    </article>
+  </section>
+</div>

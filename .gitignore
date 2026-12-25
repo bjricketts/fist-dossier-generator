@@ -1,0 +1,6 @@
+node_modules/
+build/
+dist/
+module/packs/*/LOCK
+module/packs/*/LOG
+module/packs/*/LOG.old

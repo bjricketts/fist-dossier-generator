@@ -1,0 +1,866 @@
+{
+"111": {
+"n": "ACCOUNTANT",
+"g": "Coffee thermos (+1D6 HP, one use), -2 CREATIVE"
+},
+"112": {
+"n": "ACE",
+"g": ""
+},
+"113": {
+"n": "ACHILLES",
+"g": ""
+},
+"114": {
+"n": "AIMBOT",
+"g": ""
+},
+"115": {
+"n": "AKIMBO",
+"g": ""
+},
+"116": {
+"n": "AMATEUR",
+"g": ""
+},
+"121": {
+"n": "ANALYST",
+"g": "Bolt-action rifle (1D6+1 DAMAGE), +2 TACTICAL"
+},
+"122": {
+"n": "ANIMUS",
+"g": "Lighter (your longtime companion), +1 CREATIVE"
+},
+"123": {
+"n": "AQUATIC",
+"g": "Heavy harpoon launcher (1D6+2 DAMAGE), +1 FORCEFUL"
+},
+"124": {
+"n": "ARMORED",
+"g": ""
+},
+"125": {
+"n": "ARTIST",
+"g": ""
+},
+"126": {
+"n": "ASSASSINATION",
+"g": "Wrist blade (3 DAMAGE, does not count as equipped), +1 REFLEXIVE"
+},
+"131": {
+"n": "ASTRONAUT",
+"g": "Space suit (1 ARMOR, constant oxygen supply), -1 REFLEXIVE"
+},
+"132": {
+"n": "ATMOKINESIS",
+"g": ""
+},
+"133": {
+"n": "AURA",
+"g": "Psionic grenade (scrambles emotions, one use), +1 FORCEFUL"
+},
+"134": {
+"n": "BERSERKER",
+"g": ""
+},
+"135": {
+"n": "BOMBER",
+"g": "Bomb kit (one use), +1 TACTICAL"
+},
+"136": {
+"n": "BOTTLENECK",
+"g": "Antique shortsword (1D6+1 DAMAGE), -1 TACTICAL"
+},
+"141": {
+"n": "BOUNCE",
+"g": "Kinetic gauntlet (1D6 DAMAGE), +1 FORCEFUL"
+},
+"142": {
+"n": "BREAKDOWN",
+"g": "Needle gun (1D6+1 DAMAGE), -1 TACTICAL"
+},
+"143": {
+"n": "BUDDY",
+"g": "Friendship bracelet (matches another), +2 FORCEFUL"
+},
+"144": {
+"n": "BUILDER",
+"g": "Tool belt (produce any hardware store tool, one use), -1 CREATIVE"
+},
+"145": {
+"n": "BUM",
+"g": "Shabby coat (new Item (p. 85) in pocket each mission), -1 FORCEFUL"
+},
+"146": {
+"n": "CAMOUFLAGE",
+"g": "Camouflage fatigues (multiple patterns), +2 REFLEXIVE"
+},
+"151": {
+"n": "CANNIBAL",
+"g": "Chainsaw (1D6+1 DAMAGE), -2 CREATIVE"
+},
+"152": {
+"n": "CENTIPEDE",
+"g": "Muzzle (contains the centipede, accessory), +1 FORCEFUL"
+},
+"153": {
+"n": "CHAMPION",
+"g": "Spear (1D6+1 DAMAGE), +1 FORCEFUL"
+},
+"154": {
+"n": "CHARM",
+"g": "Combat tuxedo (1 ARMOR), +1 CREATIVE"
+},
+"155": {
+"n": "CHEF",
+"g": "Meat cleaver (1D6 DAMAGE), +1 WAR DIE per mission"
+},
+"156": {
+"n": "CHEMIST",
+"g": "Portable lab (three uses), +1 TACTICAL"
+},
+"161": {
+"n": "CLASSY",
+"g": "Diamond jewelry (quietly bribe someone, one use), +1 CREATIVE"
+},
+"162": {
+"n": "CLIMBER",
+"g": "Grapple gun (50 feet of cable), +1 REFLEXIVE"
+},
+"163": {
+"n": "COMMANDO",
+"g": "Rocket launcher (1D6+2 DAMAGE), +1 FORCEFUL"
+},
+"164": {
+"n": "CONCEAL",
+"g": "Leather trenchcoat (1 ARMOR), -1 REFLEXIVE"
+},
+"165": {
+"n": "CONTORTIONIST",
+"g": "Skin-tight suit (1 ARMOR), +1 REFLEXIVE"
+},
+"166": {
+"n": "CRUEL",
+"g": "Micro-blade stiletto (1D6+RFX DAMAGE), +1 DAMAGE vs. fleeing targets"
+},
+"211": {
+"n": "CUT",
+"g": "Katana (1D6+1 DAMAGE), +1 REFLEXIVE"
+},
+"212": {
+"n": "CYBORG",
+"g": "Cyborg exoskeleton (1 ARMOR), +1 REFLEXIVE"
+},
+"213": {
+"n": "DEBATEUR",
+"g": "Debate notes (use to cite inarguable statistics, one use), +1 TACTICAL"
+},
+"214": {
+"n": "DEFUSE",
+"g": "Wire cutters (3 DAMAGE), +1 REFLEXIVE"
+},
+"215": {
+"n": "DETECTIVE",
+"g": "Notepad (provides details about someone, three uses), +1 TACTICAL"
+},
+"216": {
+"n": "DETONATOR",
+"g": "Bomb suit (2 ARMOR), +1 FORCEFUL"
+},
+"221": {
+"n": "DIRECTOR",
+"g": "Stupid hat, +1 CREATIVE"
+},
+"222": {
+"n": "DIRTY",
+"g": "Pocket sand (+1 to attack rolls vs. sand victim, one use), +1 FORCEFUL"
+},
+"223": {
+"n": "DISGUISE",
+"g": "Bulletproof vest (1 ARMOR), +1 TACTICAL"
+},
+"224": {
+"n": "DOORS",
+"g": "Keyring (3 DAMAGE), +1 FORCEFUL"
+},
+"225": {
+"n": "DRUID",
+"g": "Psychoactive herb (cures a psionic ailment, one use), +1 TACTICAL"
+},
+"226": {
+"n": "DUELIST",
+"g": "Laser katana (1D6+2 DAMAGE), +1 DAMAGE with melee weapons"
+},
+"231": {
+"n": "ECHO",
+"g": "Quantum duplicator (copies any object, one use), +2 MAX HP"
+},
+"232": {
+"n": "EMPATHY",
+"g": "Invisibility cloak (room for two people), -1 FORCEFUL"
+},
+"233": {
+"n": "EXPERT",
+"g": "Textbook (answer any field-related question, one use), -1 CREATIVE"
+},
+"234": {
+"n": "FASHIONABLE",
+"g": "Leather jacket (1 ARMOR), -2 REFLEXIVE"
+},
+"235": {
+"n": "FATALITY",
+"g": "Kunai chain (1D6 DAMAGE), -1 TACTICAL"
+},
+"236": {
+"n": "FATE",
+"g": "Loaded dice (difficult to detect), -2 TACTICAL"
+},
+"241": {
+"n": "FIELD",
+"g": "Paint gun (clearly marks a surface or area), +2 FORCEFUL"
+},
+"242": {
+"n": "FIEND",
+"g": "Pill bottle (one use), +1 WAR DIE per mission"
+},
+"243": {
+"n": "FIGHTER",
+"g": "Flashy outfit (1 ARMOR), +1 FORCEFUL"
+},
+"244": {
+"n": "FIREFIGHTER",
+"g": "Hydro-gun with backpack tank (3 DAMAGE, 55 gal.), -1 REFLEXIVE"
+},
+"245": {
+"n": "FLIGHT",
+"g": "AR goggles (let you see enemies’ HP), +1 TACTICAL"
+},
+"246": {
+"n": "FLOW",
+"g": "Staff (1D6 DAMAGE, 3-in-1D6 chance to knockout), -2 TACTICAL"
+},
+"251": {
+"n": "FLURRY",
+"g": "Energy drink (+1D6 HP, one use), +2 REFLEXIVE"
+},
+"252": {
+"n": "FOCUS",
+"g": "Stress ball (squeeze for +1 to any WAR DIE roll), -1 CREATIVE"
+},
+"253": {
+"n": "FORAGE",
+"g": "Machete (1D6 DAMAGE), +1 TACTICAL"
+},
+"254": {
+"n": "FREEZE",
+"g": "Stasis grenade (ten minute duration, one use), -1 TACTICAL"
+},
+"255": {
+"n": "GADGETS",
+"g": "Electronics kit (three uses), -2 REFLEXIVE"
+},
+"256": {
+"n": "GANGSTER",
+"g": "Silencer (attach to any gun), +1 FORCEFUL"
+},
+"261": {
+"n": "GENIUS",
+"g": "Glasses (you can’t see without them), +2 TACTICAL"
+},
+"262": {
+"n": "GOONS",
+"g": "Walkie-talkie (summons goons to your position), +1 TACTICAL"
+},
+"263": {
+"n": "GROUND",
+"g": "Pump-action shotgun (1D6+1 DAMAGE), -1 CREATIVE"
+},
+"264": {
+"n": "GROW",
+"g": "Spatial manipulator belt (accessory), -2 MAX HP"
+},
+"265": {
+"n": "HACKER",
+"g": "Briefcase computer (remotely access electronics), +1 TACTICAL"
+},
+"266": {
+"n": "HAPPY",
+"g": "Bundle of lollipops (heal 1 HP, three uses), -1 FORCEFUL"
+},
+"311": {
+"n": "HARVEST",
+"g": "Bloody axe (1D6 DAMAGE), +1 REFLEXIVE"
+},
+"312": {
+"n": "HATE",
+"g": "Bubblegum (funny comic included), -1 CREATIVE"
+},
+"313": {
+"n": "HAZARD",
+"g": "Gas mask (ignore breathing-based damage), +1 FORCEFUL"
+},
+"314": {
+"n": "HEADSPACE",
+"g": "Psycho-recorder (makes a mind backup tape, one use), -2 FORCEFUL"
+},
+"315": {
+"n": "HEAVYWEIGHT",
+"g": "Break-action shotgun (1D6+1 DAMAGE), +1 FORCEFUL"
+},
+"316": {
+"n": "HENSHIN",
+"g": "Mystery device (wearable), -1 to ARMOR in normal form"
+},
+"321": {
+"n": "HEX",
+"g": "Ritual dagger (1D6 DAMAGE, double vs. divine beings), +1 CREATIVE"
+},
+"322": {
+"n": "HIGHLANDER",
+"g": "Ancient longsword (1D6+1 DAMAGE), +1 FORCEFUL"
+},
+"323": {
+"n": "HIJACK",
+"g": "Hotwiring kit (hotwire any inert vehicle, one use), +1 FORCEFUL"
+},
+"324": {
+"n": "HOLY",
+"g": "Bow of solid light (1D6+CRE DAMAGE), +1 DAMAGE vs. antithetical"
+},
+"325": {
+"n": "HUNTER",
+"g": "Compound bow (1D6 damage, silent), +1 TACTICAL"
+},
+"326": {
+"n": "HYBRID",
+"g": "Animal feed (+1D6 HP, one use), +1 to chosen attribute"
+},
+"331": {
+"n": "HYPNOSIS",
+"g": "Nutrient slurry (+2D6 HP, one use), -2 CREATIVE"
+},
+"332": {
+"n": "ICEBREAKER",
+"g": "Tactical battleaxe (1D6+1 DAMAGE), +2 FORCEFUL"
+},
+"333": {
+"n": "ILLUSION",
+"g": "Whip (1D6 DAMAGE), +1 CREATIVE"
+},
+"334": {
+"n": "IMPROVISE",
+"g": "Slingshot (3 DAMAGE), +1 CREATIVE"
+},
+"335": {
+"n": "INJECTION",
+"g": "Automatic injection suit (2 ARMOR), -1 REFLEXIVE"
+},
+"336": {
+"n": "INSURANCE",
+"g": "Briefcase full of cash (a small fortune), +1 to chosen attribute"
+},
+"341": {
+"n": "INTERROGATION",
+"g": "Combat knife (1D6 DAMAGE), +1 FORCEFUL"
+},
+"342": {
+"n": "JANITOR",
+"g": "Mop (3 DAMAGE), +1 FORCEFUL"
+},
+"343": {
+"n": "JINX",
+"g": "Mirror (break to reroll any roll and take the lower result), +1D6 MAX HP"
+},
+"344": {
+"n": "JOKER",
+"g": "Joke pistol (shoots “BANG!” flag), -2 TACTICAL"
+},
+"345": {
+"n": "KNIGHT",
+"g": "Medieval helmet (1 ARMOR, accessory), -1 CREATIVE"
+},
+"346": {
+"n": "LIMBS",
+"g": "Many knives (1D6+1 DAMAGE), +1 REFLEXIVE"
+},
+"351": {
+"n": "LIMIT",
+"g": "Mercury-core executioner’s sword (1D6+FRC DAMAGE), +2 MAX HP"
+},
+"352": {
+"n": "LINK",
+"g": "Thick gloves (must be removed to establish link), +1 REFLEXIVE"
+},
+"353": {
+"n": "LISTEN",
+"g": "Blindfold (helps you focus), +2 REFLEXIVE"
+},
+"354": {
+"n": "LOVER",
+"g": "Silver handgun (1D6 damage, double vs. undead), +1 ARMOR when protecting others"
+},
+"355": {
+"n": "LUSH",
+"g": "Liquor bottle (one use), +1 WAR DIE per mission"
+},
+"356": {
+"n": "LYCANTHROPE",
+"g": "Handcuffs (titanium-reinforced), +6 MAX HP in animal form"
+},
+"361": {
+"n": "MASCOT",
+"g": "Extravagant costume (draws enemy fire), -2 FORCEFUL"
+},
+"362": {
+"n": "MECHANIC",
+"g": "Toolbox (repair 1D6+TAC HP, three uses), +1 TACTICAL"
+},
+"363": {
+"n": "MEDIC",
+"g": "Medkit (heal 1D6+TAC HP, three uses), +1 TACTICAL"
+},
+"364": {
+"n": "MERCY",
+"g": "Halo (make someone change their ways, one use), -1 FORCEFUL"
+},
+"365": {
+"n": "MIMIC",
+"g": "Varnish (+1D6 HP while mimic, one use), +2 MAX HP"
+},
+"366": {
+"n": "MINDREADER",
+"g": "X-ray specs (see through walls), -1 CREATIVE"
+},
+"411": {
+"n": "MOBILITY",
+"g": "Mobility aid (comes with an add-on), +1 REFLEXIVE"
+},
+"412": {
+"n": "MOMENTUM",
+"g": "Rail-grinding boots (grind on any edge), +1 REFLEXIVE"
+},
+"413": {
+"n": "MONOLOGUE",
+"g": "Yorick’s skull prop (very realistic), +2 CREATIVE"
+},
+"414": {
+"n": "MONSTERS",
+"g": "Monster index (hold aloft to summon a monster), -1 REFLEXIVE"
+},
+"415": {
+"n": "MORBID",
+"g": "Gifted scythe (2D6 DAMAGE), -2 MAX HP"
+},
+"416": {
+"n": "MURDER",
+"g": "Birdseed (guarantee a helpful omen, one use), +1 TACTICAL"
+},
+"421": {
+"n": "MUTANT",
+"g": "Toxic grenade (1D6+2 damage, one use), -1 TACTICAL"
+},
+"422": {
+"n": "NEUROMANCER",
+"g": "Brain jar (keeps one brain alive), +1 CREATIVE"
+},
+"423": {
+"n": "NINJA",
+"g": "Ninja weapon (six uses), +1 REFLEXIVE"
+},
+"424": {
+"n": "NOIR",
+"g": "Trench coat (1 ARMOR), +1 FORCEFUL"
+},
+"425": {
+"n": "NUMBERS",
+"g": "Sudoku workbook (keep someone occupied, one use), +1 TACTICAL"
+},
+"426": {
+"n": "OBJECTS",
+"g": "Leather belt (3 DAMAGE), +1 CREATIVE"
+},
+"431": {
+"n": "OOZE",
+"g": "Bucket (5 gallon), +1 REFLEXIVE"
+},
+"432": {
+"n": "PAINLESS",
+"g": "Wrist and ankle weights (1 ARMOR, accessory), -2 REFLEXIVE"
+},
+"433": {
+"n": "PARKOUR",
+"g": "Baseball bat (1D6 DAMAGE), +1 REFLEXIVE"
+},
+"434": {
+"n": "PATHETIC",
+"g": "Box of tissues (hides a pistol inside, 1D6 DAMAGE), -1 FORCEFUL"
+},
+"435": {
+"n": "PET",
+"g": "Pet treats (three uses), -1 REFLEXIVE"
+},
+"436": {
+"n": "PHONE",
+"g": "Rolodex (3 strange and important people are listed), +1 CREATIVE"
+},
+"441": {
+"n": "PIRATE",
+"g": "Illegally modified LMG (1D6+2 DAMAGE), -1 TACTICAL"
+},
+"442": {
+"n": "POCKET",
+"g": "Refrigerator (well-stocked), -1 REFLEXIVE"
+},
+"443": {
+"n": "POLYGLOT",
+"g": "Universal phrasebook (can teach anyone one phrase), +1 CREATIVE"
+},
+"444": {
+"n": "PRECOGNITION",
+"g": "Stopwatch (waterproof), -2 TACTICAL"
+},
+"445": {
+"n": "PREPPER",
+"g": "Hatchet (3 DAMAGE), +1 TACTICAL"
+},
+"446": {
+"n": "PROJECTION",
+"g": "Flowing garment (1 ARMOR), +1 CREATIVE"
+},
+"451": {
+"n": "PROSTHETIC",
+"g": "Light machine gun (1D6+1 DAMAGE), -1 REFLEXIVE"
+},
+"452": {
+"n": "PSYCHOMETRY",
+"g": "Scrapbook (contains one mission-relevant photo), +1 CREATIVE"
+},
+"453": {
+"n": "PUNCTUAL",
+"g": "Gold stopwatch (always works), +1 REFLEXIVE"
+},
+"454": {
+"n": "PUPPETMASTER",
+"g": "Strappy leather harness (1 ARMOR), +1 FORCEFUL"
+},
+"455": {
+"n": "PYROMANIAC",
+"g": "Flamethrower (1D6+2 DAMAGE), +2 FORCEFUL"
+},
+"456": {
+"n": "QUANTUM",
+"g": "Quantum stabilizer suit (2 ARMOR), +1 CREATIVE"
+},
+"461": {
+"n": "QUILLS",
+"g": "Ripped jacket (1 ARMOR), +2 MAX HP"
+},
+"462": {
+"n": "RADIOACTIVE",
+"g": "Treated bandages (accessory), -2 FORCEFUL"
+},
+"463": {
+"n": "RAGE",
+"g": "Ultra-shotgun (2D6 DAMAGE), -1 CREATIVE"
+},
+"464": {
+"n": "RECRUIT",
+"g": "Tranq pistol (0 DAMAGE, 3-in-1D6 chance to knockout), +1 CREATIVE"
+},
+"465": {
+"n": "RELOAD",
+"g": "Grenade (1D6 DAMAGE, one use), +1 REFLEXIVE"
+},
+"466": {
+"n": "RETREAT",
+"g": "Polaroid camera (for memories), +1 CREATIVE"
+},
+"511": {
+"n": "RIVAL",
+"g": "Carbine (1D6 DAMAGE), +1 DAMAGE when showing off"
+},
+"512": {
+"n": "ROBOT",
+"g": "Laser rifle (1D6+1 DAMAGE), -1 CREATIVE"
+},
+"513": {
+"n": "RUNNER",
+"g": "Experimental sneakers (indestructible), +1 REFLEXIVE"
+},
+"514": {
+"n": "SAWBONES",
+"g": "Bone saw (1D6+1 DAMAGE), -2 MAX HP"
+},
+"515": {
+"n": "SCAVENGER",
+"g": "Semi-automatic rifle (1D6+1 DAMAGE), +1 TACTICAL"
+},
+"516": {
+"n": "SCOUT",
+"g": "Ghillie suit (disguise self as plant), +1 TACTICAL"
+},
+"521": {
+"n": "SEAL",
+"g": "Wards and charms (accessory), +1 REFLEXIVE"
+},
+"522": {
+"n": "SECURITY",
+"g": "Anti-security kit (three uses), +1 REFLEXIVE"
+},
+"523": {
+"n": "SEDUCE",
+"g": "Little black dress (0 ARMOR, stand out anywhere), +1 CREATIVE"
+},
+"524": {
+"n": "SEER",
+"g": "Divination tool, +1 CREATIVE"
+},
+"525": {
+"n": "SEXY",
+"g": "Fetching outfit (0 ARMOR), -1 REFLEXIVE"
+},
+"526": {
+"n": "SHARPSHOOTER",
+"g": "Revolver (1D6+1 DAMAGE), +1 REFLEXIVE"
+},
+"531": {
+"n": "SHIELD",
+"g": "Combat shield (0 ARMOR, accessory), +1 FORCEFUL"
+},
+"532": {
+"n": "SHOW",
+"g": ""
+},
+"533": {
+"n": "SHRINK",
+"g": "Stainless steel syringe (contains a miniature submarine), +2 MAX HP"
+},
+"534": {
+"n": "SKELETON",
+"g": "Ownerless femur (1D6 DAMAGE), -2 FORCEFUL"
+},
+"535": {
+"n": "SLACKER",
+"g": "Shabby clothes (0 ARMOR, always unthreatening), -1 TACTICAL"
+},
+"536": {
+"n": "SLEEPER",
+"g": "Tape recorder (plays activation phrase), -1 CREATIVE"
+},
+"541": {
+"n": "SLOW-MO",
+"g": "Machine pistol (1D6 DAMAGE), -2 REFLEXIVE"
+},
+"542": {
+"n": "SMASH",
+"g": "Sledgehammer (1D6+1 DAMAGE), +1 FORCEFUL"
+},
+"543": {
+"n": "SMITH",
+"g": "Portable workbench (one use), +1 TACTICAL"
+},
+"544": {
+"n": "SMOKER",
+"g": "Cigarette case (one use), +1 WAR DIE per mission"
+},
+"545": {
+"n": "SNATCHER",
+"g": "Poison fingertips (2D6 damage, don't count as equipped), -2 CREATIVE"
+},
+"546": {
+"n": "SNEAK",
+"g": "Sneaking suit (1 ARMOR), +1 REFLEXIVE"
+},
+"551": {
+"n": "SNIPER",
+"g": "Sniper rifle (1D6+2 DAMAGE), +1 DAMAGE with ranged weapons"
+},
+"552": {
+"n": "SOAK",
+"g": "Kinetic shock shield (2 ARMOR, equip as weapon), -2 REFLEXIVE"
+},
+"553": {
+"n": "SOCIAL",
+"g": "Cyanide pill (one use), +1 CREATIVE"
+},
+"554": {
+"n": "SPY",
+"g": "Laser watch (3 DAMAGE, can cut any restraints), +1 TACTICAL"
+},
+"555": {
+"n": "STAND",
+"g": "Stand (immortal and invisible), +1 FORCEFUL"
+},
+"556": {
+"n": "STATIC",
+"g": "Chaff grenade (disables electronics, one use), +1 REFLEXIVE"
+},
+"561": {
+"n": "STATUESQUE",
+"g": "Tough exterior (2 ARMOR, doesn't count as equipped), +1 FORCEFUL"
+},
+"562": {
+"n": "STICKY",
+"g": "Flask of dissolving fluid (8 ounces), -1 REFLEXIVE"
+},
+"563": {
+"n": "STONER",
+"g": "Personal stash (one use), +1 WAR DIE per mission"
+},
+"564": {
+"n": "STRETCH",
+"g": "Elastic bodysuit (0 ARMOR, up to 1000 sq. ft. of fabric), -1 FORCEFUL"
+},
+"565": {
+"n": "STUBBORN",
+"g": "Special cigar (+1D6 HP, one use), -2 CREATIVE"
+},
+"566": {
+"n": "SUMMONER",
+"g": "Box of tea lights (one circle's worth, one use), +1 CREATIVE"
+},
+"611": {
+"n": "SUNDER",
+"g": "Grippy socks (prevent you from slipping), -2 FORCEFUL"
+},
+"612": {
+"n": "SUPPLY",
+"g": "Supply radio (three uses), +1 TACTICAL"
+},
+"613": {
+"n": "SURVEILLANCE",
+"g": "Camera drone (1 HP, one use), +1 TACTICAL"
+},
+"614": {
+"n": "SYMBIOTE",
+"g": "In-vivo symbiote (+2 ARMOR vs. attacks from behind), -1 TACTICAL"
+},
+"615": {
+"n": "SYNTHETIC",
+"g": "Infantry-scale railgun (1D6+2 DAMAGE), +1 TACTICAL"
+},
+"616": {
+"n": "TACTICIAN",
+"g": "Night vision goggles (can see at night), +2 TACTICAL"
+},
+"621": {
+"n": "TEACHER",
+"g": "Pins and medals (command respect), +2 TACTICAL"
+},
+"622": {
+"n": "TECHNIQUE",
+"g": "Tattered gi (1 ARMOR), -1 FORCEFUL"
+},
+"623": {
+"n": "TELEKINETIC",
+"g": "Psychic amplifier (accessory), +1 CREATIVE"
+},
+"624": {
+"n": "TELEPORT",
+"g": "Flare gun (1D6 DAMAGE), +2 REFLEXIVE"
+},
+"625": {
+"n": "THEATRICS",
+"g": "Sweeping cape (1 ARMOR, accessory), +1 CREATIVE"
+},
+"626": {
+"n": "THIEF",
+"g": "Smoke grenade (one use), +1 REFLEXIVE"
+},
+"631": {
+"n": "THRALL",
+"g": "Anomalous weapon (choose any), +1 FORCEFUL"
+},
+"632": {
+"n": "TRAPS",
+"g": "Claymore mine (2D6 DAMAGE, one use), -1 FORCEFUL"
+},
+"633": {
+"n": "TRIPPER",
+"g": "Acid tab (one use), +1 WAR DIE per mission"
+},
+"634": {
+"n": "TRUTH",
+"g": "Copy of FIST: Ultra Edition, +2 CREATIVE"
+},
+"635": {
+"n": "TURNCOAT",
+"g": "Enemy uniform (1 ARMOR, blend in with faction), +1 TACTICAL"
+},
+"636": {
+"n": "TURRET",
+"g": "Mini-turret (1D6+TAC DAMAGE), +1 TACTICAL"
+},
+"641": {
+"n": "UNARMED",
+"g": "Hand wraps (3 DAMAGE), +1 FORCEFUL"
+},
+"642": {
+"n": "UNDEAD",
+"g": "Full-body bandages (1 ARMOR), -2 CREATIVE"
+},
+"643": {
+"n": "UNFEELING",
+"g": "Brain teaser puzzle (e.g. Rubik’s cube), -1 CREATIVE"
+},
+"644": {
+"n": "VAMPIRE",
+"g": "Gothic amulet (used to turn into a bat and back), -2 FORCEFUL"
+},
+"645": {
+"n": "VEHICLE",
+"g": "Signature vehicle (player's choice of type), +1 TACTICAL"
+},
+"646": {
+"n": "VENOMOUS",
+"g": "Indestructible vial (easily concealed), -1 FORCEFUL"
+},
+"651": {
+"n": "VETERAN",
+"g": "Assault rifle (1D6+1 DAMAGE), +1 ARMOR at all times"
+},
+"652": {
+"n": "VOLATILE",
+"g": "Containment armor (2 ARMOR), -2 TACTICAL"
+},
+"653": {
+"n": "WALLBANG",
+"g": "Laser sight (attach to weapon for +1 on attack rolls), +1 REFLEXIVE"
+},
+"654": {
+"n": "WEAPONMASTER",
+"g": "Arms handbook (see enemies’ DAMAGE), +1 TACTICAL"
+},
+"655": {
+"n": "WEB",
+"g": "Web-shooters (accessory), +1 REFLEXIVE"
+},
+"656": {
+"n": "WEIGHTLIFTER",
+"g": "Heavy riot shield (2 ARMOR, equip as weapon), +1 FORCEFUL"
+},
+"661": {
+"n": "WHISPERER",
+"g": "Fur cloak (pacifies nearby animals, accessory), +1 CREATIVE"
+},
+"662": {
+"n": "WINNER",
+"g": "Platinum chip (extremely valuable), +1 when you roll WAR DICE"
+},
+"663": {
+"n": "WITCH",
+"g": "Odd charm (ignore death and fully heal, consumable), +1 CREATIVE"
+},
+"664": {
+"n": "WITTY",
+"g": "Old sunglasses (see through disguises), +1 CREATIVE"
+},
+"665": {
+"n": "WIZARD",
+"g": "Magic missile launcher (1D6 DAMAGE), +2 CREATIVE"
+},
+"666": {
+"n": "XENO",
+"g": "Plasma pistol (1D6 DAMAGE, or charge up for 1D6+1), +1 CREATIVE"
+}
+}

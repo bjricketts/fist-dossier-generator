@@ -1,0 +1,19 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches module.json
+        run: |
+          test "v$(jq -r .version module/module.json)" = "$GITHUB_REF_NAME"
+          jq -r .download module/module.json | grep -F "/$GITHUB_REF_NAME/"
+      - run: bash tools/package.sh
+      - run: gh release create "$GITHUB_REF_NAME" dist/module.json dist/fist-dossier-generator.zip --title "$GITHUB_REF_NAME" --notes "See the [changelog](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md)."
+        env:
+          GH_TOKEN: ${{ github.token }}

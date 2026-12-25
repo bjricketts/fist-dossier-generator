@@ -1,0 +1,37 @@
+{
+  "id": "fist-dossier-generator",
+  "title": "FIST: Ultra Edition - Dossier Generator",
+  "description": "Generates operatives, enemies, and NPCs from roll tables. A supplement to the unofficial FIST: Ultra Edition system.",
+  "version": "1.0.0",
+  "url": "https://github.com/bjricketts/fist-dossier-generator",
+  "manifest": "https://github.com/bjricketts/fist-dossier-generator/releases/latest/download/module.json",
+  "download": "https://github.com/bjricketts/fist-dossier-generator/releases/download/v1.0.0/fist-dossier-generator.zip",
+  "readme": "https://github.com/bjricketts/fist-dossier-generator/blob/main/README.md",
+  "changelog": "https://github.com/bjricketts/fist-dossier-generator/blob/main/CHANGELOG.md",
+  "bugs": "https://github.com/bjricketts/fist-dossier-generator/issues",
+  "license": "LICENSE.txt",
+  "authors": [{ "name": "bjricketts", "url": "https://github.com/bjricketts" }],
+  "compatibility": { "minimum": "14", "verified": "14" },
+  "relationships": {
+    "systems": [{ "id": "fist-ultra-edition", "type": "system", "manifest": "https://gitlab.com/olivier-grech/fist-ultra-edition/-/releases/permalink/latest/downloads/system.json", "compatibility": { "minimum": "1.14.0" } }],
+    "requires": [
+      {
+        "id": "fist-ultra-edition-compendium", "type": "module", "compatibility": { "minimum": "1.2.0" },
+        "manifest": "https://gitlab.com/olivier-grech/fist-ultra-edition-compendium/-/releases/permalink/latest/downloads/module.json"
+      }
+    ]
+  },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/dossier.css"],
+  "packs": [
+    {
+      "name": "tables", "label": "FIST Dossier Tables", "path": "packs/tables", "type": "RollTable", "system": "fist-ultra-edition",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "files", "label": "FIST Pre-made Enemies and NPCs", "path": "packs/files", "type": "Actor", "system": "fist-ultra-edition",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+    }
+  ],
+  "packFolders": [{ "name": "FIST Dossier Generator", "sorting": "m", "color": "#0b0b0b", "packs": ["tables", "files"] }]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fa/css/all.min.css">
+<link rel="stylesheet" href="/modules/fist-dossier-generator/styles/dossier.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #444; }
+  .application { display: flex; flex-direction: column; }
+  .window-header { flex: none; height: 32px; padding: 6px 10px; }
+  .window-header h1 { font-size: 14px; margin: 0; }
+  .window-content { flex: 1; min-height: 0; }
+</style>
+<script src="/handlebars.js"></script>
+<script type="module">
+  import { install } from "/test/mock.mjs";
+  install(window, await (await fetch("/data.json")).json());
+  Handlebars.registerHelper("gt", (a, b) => a > b);
+  await import("/modules/fist-dossier-generator/scripts/main.mjs");
+  Hooks.callAll("init");
+  window.api = game.modules.get("fist-dossier-generator").api;
+  window.ready = true;
+</script>
